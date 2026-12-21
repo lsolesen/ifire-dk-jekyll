@@ -37,3 +37,23 @@
         </div>
     </fieldset>
 </form>
+<script>
+(function () {
+  var form = document.getElementById('calculator_fire');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var monthlyBudget = Number(form.querySelector("[name='monthly_budget']").value) || 0;
+    var passivePct = Number(form.querySelector("[name='passive_income_percent']").value) || 0;
+    var taxPct = Number(form.querySelector("[name='tax_percent']").value) || 0;
+    var passiveIncome = (Number(form.querySelector("[name='passive_income']").value) || 0) * 12;
+    var taxPctIncome = Number(form.querySelector("[name='tax_percent_income']").value) || 0;
+
+    var yearlyBudgetExclTax = (monthlyBudget * 12) * (taxPct / 100 + 1);
+    var yearlyRemaining = yearlyBudgetExclTax - passiveIncome * (taxPctIncome / 100);
+    var necessary = passivePct > 0 ? yearlyRemaining * (100 / passivePct) : 0;
+
+    form.querySelector("[name='needed_investment']").value = Math.max(0, necessary).toFixed(0);
+  });
+})();
+</script>

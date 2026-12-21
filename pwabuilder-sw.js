@@ -1,65 +1,36 @@
-// This is the "Offline copy of pages" service worker
+const CACHE_NAME = "ifire-cache-v1";
+const OFFLINE_FALLBACK = "/";
 
-const CACHE = "pwabuilder-offline";
-
-// TODO: replace the following with the correct offline fallback page i.e.: const offlineFallbackPage = "index.html";
-const offlineFallbackPage = "index.html";
-
-// Install stage sets up the index page (home page) in the cache and opens a new cache
-self.addEventListener("install", function (event) {
-  console.log("[Meteoric Teachings] Install Event processing");
-
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then(function (cache) {
-      console.log("[Meteoric Teachings] Cached offline page during install");
-
-      if (offlineFallbackPage === "ToDo-replace-this-name.html") {
-        return cache.add(new Response("TODO: Update the value of the offlineFallbackPage constant in the serviceworker."));
-      }
-      
-      return cache.add(offlineFallbackPage);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.add(OFFLINE_FALLBACK))
   );
+  self.skipWaiting();
 });
 
-// If any fetch fails, it will look for the request in the cache and serve it from there first
-self.addEventListener("fetch", function (event) {
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
-      .then(function (response) {
-        console.log("[Meteoric Teachings] add page to offline cache: " + response.url);
-
-        // If request was success, add or update it in the cache
-        event.waitUntil(updateCache(event.request, response.clone()));
-
-        return response;
+      .then((res) => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)));
+        }
+        return res;
       })
-      .catch(function (error) {        
-        console.log("[Meteoric Teachings] Network request Failed. Serving content from cache: " + error);
-        return fromCache(event.request);
-      })
+      .catch(() => caches.match(event.request).then((m) => m || caches.match(OFFLINE_FALLBACK)))
   );
 });
-
-function fromCache(request) {
-  // Check to see if you have it in the cache
-  // Return response
-  // If not in the cache, then return error page
-  return caches.open(CACHE).then(function (cache) {
-    return cache.match(request).then(function (matching) {
-      if (!matching || matching.status === 404) {
-        return Promise.reject("no-match");
-      }
-
-      return matching;
-    });
-  });
-}
-
-function updateCache(request, response) {
-  return caches.open(CACHE).then(function (cache) {
-    return cache.put(request, response);
-  });
-}

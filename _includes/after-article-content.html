@@ -1,0 +1,11 @@
+{% assign signup = page.signup | default: site.signup.enabled %}
+{% if signup %}{% include_cached signup.html %}{% endif %}
+
+{% if page.permalink %}
+  {% assign pin_slug = page.permalink | remove_first: "/" | split: "/" | join: "-" %}
+  {% assign pin_path = "/assets/images/pinterest/generated/" | append: pin_slug | append: ".png" %}
+  {% assign file_exists = site.static_files | where: "path", pin_path %}
+  {% if file_exists.size != 0 %}
+    {% include pinterest image_path=pin_path hidden="true" %}
+  {% endif %}
+{% endif %}

@@ -1,26 +1,27 @@
+{% if jekyll.environment == 'production' %}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P53JJRQ');</script>
+<!-- End Google Tag Manager -->
+{% endif %}
+
 {% include adsense.html %}
-
-<link rel="manifest" type="application/manifest+json" href="{{ "/manifest.json" | relative_url }}">
-
+<link rel="manifest" type="application/manifest+json" href="{{ '/manifest.json' | relative_url }}">
 {% include head/favicon.html %}
 
 {% if page.sitemap == false or page.robots %}
-  <meta name="robots" content="{{ page.robots | default: "noindex" }}">
+  <meta name="robots" content="{{ page.robots | default: 'noindex, follow' }}">
 {% endif %}
-
-<meta name="flattr:id" content="zlqkxl">
 
 <script>
   (function (s, e, n, d, er) {
     s['Sender'] = er;
-    s[er] = s[er] || function () {
-      (s[er].q = s[er].q || []).push(arguments)
-    }, s[er].l = 1 * new Date();
-    var a = e.createElement(n),
-        m = e.getElementsByTagName(n)[0];
-    a.async = 1;
-    a.src = d;
-    m.parentNode.insertBefore(a, m)
+    s[er] = s[er] || function () { (s[er].q = s[er].q || []).push(arguments) }, s[er].l = 1 * new Date();
+    var a = e.createElement(n), m = e.getElementsByTagName(n)[0];
+    a.async = 1; a.src = d; m.parentNode.insertBefore(a, m);
   })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-  sender('e0fcf2b7b68822')
+  sender('e0fcf2b7b68822');
 </script>

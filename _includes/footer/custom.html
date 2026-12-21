@@ -2,32 +2,13 @@
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
+    var rootUrl = "{{ '/' | relative_url }}";
     navigator.serviceWorker
-      .register("{{ '/pwabuilder-sw.js' | relative_url }}", {
-        scope: "./"
-      })
-      .then(function (reg) {
-        console.log("[{{ site.title }}] Service worker er registreret for scope: " + reg.scope);
-      })
+      .register("{{ '/pwabuilder-sw.js' | relative_url }}", { scope: rootUrl })
       .catch(function (err) {
-        console.error("[{{ site.title }}] Service worker kunne ikke registreres:", err);
+        console.error("[{{ site.title }}] Service worker fejl:", err);
       });
   });
 }
 </script>
-{% endif %}
-
-{% if page.mathjax or site.mathjax %}
-<script>
-  MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    },
-    svg: {
-      fontCache: 'global'
-    }
-  };
-</script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 {% endif %}

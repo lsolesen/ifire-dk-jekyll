@@ -1,266 +1,112 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
+search: false
 ---
 
 @charset "utf-8";
 
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
-@import "minimal-mistakes"; // main partials
-@import "signup";
-@import "youtube";
+@use "minimal-craft";
+@use "signup";
 
-.sidebar {
-  position: relative;
-  &.sticky {
-    overflow-y: auto;
-    /* calculate height of nav list
-       viewport height - nav height - masthead x-padding
-    */
-    max-height: 100%;
-  }
-}
-
-.greedy-nav {
-  height: $nav-height;
-  max-height: $nav-height;
-}
-
-[rel~=sponsored]:after {
-    content: "*";
+[rel~="sponsored"]::after {
+  content: "*";
 }
 
 .btn--bmc {
-  background-color:hsl(51, 100%, 50%);
+  background-color: #ffdd00;
+  color: #0f172a !important;
 }
 
-.disclosure, .disclaimer {
-    font-size: 13px !important;
-    color: #bbb;
+.disclosure,
+.disclaimer {
+  font-size: var(--mc-text-xs, 0.8rem);
+  color: var(--mc-text-muted, #64748b);
 }
 
 form.calculator {
-  fieldset, legend {
-      margin: 0;
-      padding: 0;
+  fieldset,
+  legend {
+    margin: 0;
+    padding: 0;
   }
+
   fieldset {
-      padding: 1em !important;
-      background-color: #D8E4F8;
+    padding: 1.15rem;
+    background-color: color-mix(in oklch, var(--mc-info, #0284c7) 12%, var(--mc-surface, #f8fafc));
+    border: 1px solid color-mix(in oklch, var(--mc-info, #0284c7) 26%, var(--mc-border, #e2e8f0));
+    border-radius: var(--mc-radius, 10px);
+    color: var(--mc-text, #1e293b);
 
-      fieldset {
-          clear: both !important;
-          padding: 0 !important;
-          legend {
-              float: none !important;
-              font-weight: normal;
-          }
+    &.results {
+      margin-top: 1rem;
+      color: #ffffff;
+      background-color: color-mix(in oklch, #1d4ed8 72%, #0f172a);
+      border-color: color-mix(in oklch, #3b82f6 45%, #0f172a);
+
+      legend,
+      label {
+        color: #ffffff;
       }
 
-      &.results {
-          color: white !important;
-          background-color: #34557A !important;
-
-          legend, label {
-              color: white !important;
-          }
-          .help-block, .help-inline {
-              color: #eee;
-          }
+      input {
+        background-color: var(--mc-bg, #ffffff);
+        color: var(--mc-text, #1e293b);
       }
+    }
 
-      legend {
-        font-weight: bold;
-          float: left;
-          margin-bottom: .5em;
-          width: 100%;
-      }
+    legend {
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--mc-heading, #0f172a);
+    }
   }
+
   input[type="submit"] {
-      @extend .btn;
-      @extend .btn--large;
-      @extend .btn--success;
-  }
-  .notes {
-      margin-top: 0.4em;
-      font-size: 0.9em;
-      color: #bbb;
+    padding: 0.7rem 1.35rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: var(--mc-radius-sm, 6px);
+    background-color: var(--mc-success, #15803d);
+    color: #ffffff;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(0.92);
+    }
   }
 }
 
-body.layout--single {
-    .feature__item--left, .feature__item--right {
-        h2.archive__item-title {
-            margin-top: 0.5em !important;
-            margin-bottom: 0em !important;
-            font-size: 0.9em !important;
-        }
-        .archive__item-excerpt p:first {
-            margin-top: 0em !important;
-        }
-    }
-  }
-
-/* Grid view */
-
-body.layout--single .page__content .grid__item {
-
-    @include breakpoint($medium) {
-      margin-left: 0;
-      margin-right: 0;
-      width: span(4 of 12);
-
-      &:nth-child(4n + 1) {
-        clear: none;
-      }
-
-      &:nth-child(3n + 1) {
-        clear: both;
-        margin-right: gutter(1 of 12);
-      }
-
-      &:nth-child(3n + 2) {
-        clear: none;
-        margin-right: gutter(1 of 12);
-      }
-
-      &:nth-child(3n + 3) {
-        clear: none;
-      }
-    }
-  }
-
-/* QUESTIONS */
-
 details.question {
-  margin: 10px 0;
-  padding: 8px;
-  /* Mindre padding for kompakt look */
-  border: 2px solid #0073e6;
-  /* Blue border */
-  border-radius: 8px;
-  background-color: #f8faff;
-  /* Light blue background */
-  transition: all 0.3s ease-in-out;
-  font-size: 0.9;
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--mc-info, #0284c7);
+  border-radius: var(--mc-radius, 10px);
+  background-color: color-mix(in oklch, var(--mc-info, #0284c7) 8%, var(--mc-surface, #f8fafc));
+  color: var(--mc-text, #1e293b);
+  font-size: 0.92rem;
 
   &[open] {
-    background-color: #e6f0ff;
-    /* Slightly darker when open */
+    background-color: color-mix(in oklch, var(--mc-info, #0284c7) 14%, var(--mc-surface, #f8fafc));
 
     summary {
-      color: #003366;
-      /* Mørkere farve for åben tilstand */
-      font-weight: bold;
+      font-weight: 700;
     }
 
     summary::before {
       content: "✔️";
-      /* Skifter ikon når åben */
     }
   }
 
   summary {
-    font-size: 0.9em;
-    /* Lidt mindre fontstørrelse for kompakt tekst */
-    font-weight: normal;
     cursor: pointer;
-    padding: 6px;
-    /* Mindre padding */
-    color: #004a99;
-    /* Standard blå */
     display: flex;
     align-items: center;
-    transition: color 0.3s ease-in-out;
+    gap: 0.5rem;
+    color: var(--mc-heading, #0f172a);
+    list-style: none;
 
     &::before {
       content: "❓";
-      /* Standard spørgsmålstegn */
-      font-size: 1.3em;
-      margin-right: 8px;
+      font-size: 1.15em;
     }
   }
-
-  &:hover {
-    background-color: rgba(0, 115, 230, 0.1);
-    /* Let baggrundsændring på hover */
-    border-color: #005bbb;
-    /* Skifter til en mørkere blå kant */
-  }
-}
-
-/* FAQ */
-
-/* Forbedrer udseendet af FAQ-listen */
-.faq {
-  margin-bottom: 1em;
-  /* Afstand mellem FAQ-elementer */
-}
-
-.faq summary {
-  cursor: pointer;
-  /* Ændrer markøren for at gøre det klikbart */
-  display: flex;
-  /* Brug flexbox for at placere pilen og overskriften på samme linje */
-  align-items: center;
-  /* Vertikal centrering af indholdet */
-  background-color: #f1f1f1;
-  /* Lys baggrund for bedre synlighed */
-  padding: 0.5em;
-  /* Polstring for bedre klikbarhed */
-  border: 1px solid #ddd;
-  /* Let kant omkring elementerne */
-  transition: background-color 0.3s ease;
-  /* Blød overgang ved hover */
-  font-weight: bold;
-  /* Gør spørgsmålet mere fremtrædende */
-  position: relative;
-  /* Make sure that the arrows position correctly */
-}
-
-/* Hover-effekt for feedback */
-.faq summary:hover {
-  background-color: #e1e1e1;
-  /* Mørkere baggrund ved hover for interaktivitet */
-}
-
-/* Styling af spørgsmålene */
-.faq h3 {
-  margin: 0;
-  /* Fjern ekstra margin omkring h3 */
-  font-size: 1.1em;
-  /* Let forstørrelse af teksten */
-  color: #333;
-  /* Mørk tekstfarve for læsbarhed */
-}
-
-/* Tilføj en indrykning til svaret, så det skiller sig ud */
-.faq p {
-  margin-top: 10px;
-  /* Afstand fra spørgsmålet til svaret */
-  padding-left: 20px;
-  /* Indrykning af svaret */
-  color: #444;
-  /* Lysere tekstfarve for svarene */
-  line-height: 1.6;
-  /* Bedre linjeafstand */
-}
-
-/* Tilføjer en pil ved siden af spørgsmålet */
-.faq summary::before {
-  content: "▶";
-  /* Standard pil for lukket FAQ */
-  font-size: 1.2em;
-  /* Juster pilens størrelse */
-  margin-right: 10px;
-  /* Plads mellem pil og tekst */
-  transition: transform 0.3s ease;
-  /* Blød overgang ved pil rotation */
-}
-
-/* Når FAQ er åbnet, ændres pilen */
-.faq[open] summary::before {
-  content: "▼";
-  /* Pil der peger ned, når FAQ er åben */
-  transform: rotate(180deg);
-  /* Rotér pilen, når åbnet */
 }

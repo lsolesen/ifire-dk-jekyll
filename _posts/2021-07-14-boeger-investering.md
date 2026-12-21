@@ -141,7 +141,7 @@ Disse bøger fokuserer på de overordnede principper for formueopbygning, langsi
 ### Fremhævede must-reads:
 
 {% assign books = page.books_investing | where_exp: "item", "item.excerpt != nil" %}
-{% include feature_row array=books type="left" %}
+{% include feature_row rows=books type="left" %}
 
 ### Andre stærke anbefalinger:
 
@@ -166,7 +166,7 @@ Vil du gå et spadestik dybere i aktiemarkedet, forstå selskabsanalyse eller l�
 ### Fremhævede must-reads:
 
 {% assign books = page.books_investing_stocks | where_exp: "item", "item.excerpt != nil" %}
-{% include feature_row array=books type="left" %}
+{% include feature_row rows=books type="left" %}
 
 ### Andre stærke anbefalinger:
 
@@ -191,7 +191,7 @@ Vil du gå et spadestik dybere i aktiemarkedet, forstå selskabsanalyse eller l�
 ### Fremhævede must-reads:
 
 {% assign books = page.books_private_economy | where_exp: "item", "item.excerpt != nil" %}
-{% include feature_row array=books type="left" %}
+{% include feature_row rows=books type="left" %}
 
 ### Andre stærke anbefalinger:
 

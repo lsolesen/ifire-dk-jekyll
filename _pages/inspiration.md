@@ -127,7 +127,7 @@ På [Saxo](https://www.partner-ads.com/dk/klikbanner.php?partnerid=28187&banneri
     {% assign everything = d.deal %}
   {% endif %}
 {% endfor %}
-{% include feature_row array=everything %}
+{% include feature_row rows=everything %}
 
 ***
 
@@ -142,7 +142,7 @@ På [Saxo](https://www.partner-ads.com/dk/klikbanner.php?partnerid=28187&banneri
     {% assign everything = d.deal %}
   {% endif %}
 {% endfor %}
-{% include feature_row array=everything %}
+{% include feature_row rows=everything %}
 
 ***
 
@@ -157,7 +157,7 @@ På [Saxo](https://www.partner-ads.com/dk/klikbanner.php?partnerid=28187&banneri
     {% assign everything = d.deal %}
   {% endif %}
 {% endfor %}
-{% include feature_row array=everything %}
+{% include feature_row rows=everything %}
 
 ***
 
@@ -172,6 +172,6 @@ På [Saxo](https://www.partner-ads.com/dk/klikbanner.php?partnerid=28187&banneri
     {% assign everything = d.deal %}
   {% endif %}
 {% endfor %}
-{% include feature_row array=everything %}
+{% include feature_row rows=everything %}
 
 ***

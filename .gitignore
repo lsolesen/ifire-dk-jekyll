@@ -14,3 +14,7 @@ vendor/
 .vscode/settings.json
 build/
 tmp/
+*.zip
+*:Zone.Identifier
+Zone.Identifier
+broken_links.txt
