@@ -22,7 +22,7 @@
         <p class="signup__title">{{ title }}</p>
         <p>{{ excerpt }}</p>
         <div class="form-inline">
-            <label for="mce-EMAIL" style="position: absolute; left: -5000px;" aria-hidden="true">Email Address <span class="asterisk">*</span></label>
+            <label class="if-signup-label-1" for="mce-EMAIL" aria-hidden="true">Email Address <span class="asterisk">*</span></label>
             <input type="email" placeholder="Indtast din e-mail" name="EMAIL" class="input-medium email" id="mce-EMAIL" required>
             <input type="submit" value="{{ submit }}" name="subscribe" id="mc-embedded-subscribe" class="btn btn--{{ button }} btn--medium">
         </div>
@@ -67,7 +67,7 @@
             </div>
             {% endcomment %}
         <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
-        <div style="position: absolute; left: -5000px;" aria-hidden="true">
+        <div class="if-signup-label-1" aria-hidden="true">
             <input type="text" name="{{ mailchimp_recaptcha }}" tabindex="-1" value="">
         </div>
         </fieldset>

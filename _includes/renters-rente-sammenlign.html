@@ -1,110 +1,110 @@
 <!-- Scenario Comparison Tool Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px 0; max-width: 100%; box-sizing: border-box;">
+<div class="if-rrs-box-1">
   
-  <h3 style="margin-top: 0; margin-bottom: 16px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; font-size: 18px; font-weight: 700;">Sammenlign to investeringsscenarier</h3>
+  <h3 class="if-rrs-heading-1">Sammenlign to investeringsscenarier</h3>
   
   <!-- Global Parameter: Years -->
-  <div style="margin-bottom: 16px;">
-    <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; color: #475569;">Tidshorisont for begge (år)</label>
-    <input type="number" id="compYears" value="{{ include.years | default: 30 }}" step="1" style="width: 100% !important; max-width: 200px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+  <div class="if-rrs-box-2">
+    <label class="if-rrs-label-1">Tidshorisont for begge (år)</label>
+    <input class="if-rrs-ctrl-1" type="number" id="compYears" value="{{ include.years | default: 30 }}" step="1">
   </div>
 
   <!-- Scenario 1 Box (Blue Theme) -->
-  <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
-    <h4 style="margin: 0 0 10px 0; font-size: 13px; font-weight: 700; color: #1e40af; text-transform: uppercase; display: flex; align-items: center;">
-      <span style="display:inline-block; width:10px; height:10px; background-color:#2563eb; margin-right:6px; border-radius:50%;"></span> Scenarie 1 (f.eks. Aktier)
+  <div class="if-rrs-box-3">
+    <h4 class="if-rrs-heading-2">
+      <span class="if-rrs-txt-1"></span> Scenarie 1 (f.eks. Aktier)
     </h4>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #1e40af;">Startbeløb (kr.)</label>
-        <input type="number" id="compStart1" value="{{ include.s1_base | default: 1000 }}" step="500" style="width: 100% !important; padding: 6px; border: 1px solid #93c5fd; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-rrs-box-4">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-2">Startbeløb (kr.)</label>
+        <input class="if-rrs-ctrl-2" type="number" id="compStart1" value="{{ include.s1_base | default: 1000 }}" step="500">
       </div>
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #1e40af;">Mdl. indskud (kr.)</label>
-        <input type="number" id="compDeposit1" value="{{ include.s1_deposit | default: 100 }}" step="10" style="width: 100% !important; padding: 6px; border: 1px solid #93c5fd; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-2">Mdl. indskud (kr.)</label>
+        <input class="if-rrs-ctrl-2" type="number" id="compDeposit1" value="{{ include.s1_deposit | default: 100 }}" step="10">
       </div>
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #1e40af;">Rente (% p.a.)</label>
-        <input type="number" id="compRate1" value="{{ include.s1_rate | default: 7 }}" step="0.5" style="width: 100% !important; padding: 6px; border: 1px solid #93c5fd; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-2">Rente (% p.a.)</label>
+        <input class="if-rrs-ctrl-2" type="number" id="compRate1" value="{{ include.s1_rate | default: 7 }}" step="0.5">
       </div>
     </div>
   </div>
 
   <!-- Scenario 2 Box (Red Theme) -->
-  <div style="background-color: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 14px; margin-bottom: 20px;">
-    <h4 style="margin: 0 0 10px 0; font-size: 13px; font-weight: 700; color: #9f1239; text-transform: uppercase; display: flex; align-items: center;">
-      <span style="display:inline-block; width:10px; height:10px; background-color:#dc2626; margin-right:6px; border-radius:50%;"></span> Scenarie 2 (f.eks. Obligationer)
+  <div class="if-rrs-box-6">
+    <h4 class="if-rrs-heading-3">
+      <span class="if-rrs-txt-2"></span> Scenarie 2 (f.eks. Obligationer)
     </h4>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #9f1239;">Startbeløb (kr.)</label>
-        <input type="number" id="compStart2" value="{{ include.s2_base | default: 1000 }}" step="500" style="width: 100% !important; padding: 6px; border: 1px solid #fca5a5; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-rrs-box-4">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-3">Startbeløb (kr.)</label>
+        <input class="if-rrs-ctrl-3" type="number" id="compStart2" value="{{ include.s2_base | default: 1000 }}" step="500">
       </div>
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #9f1239;">Mdl. indskud (kr.)</label>
-        <input type="number" id="compDeposit2" value="{{ include.s2_deposit | default: 100 }}" step="10" style="width: 100% !important; padding: 6px; border: 1px solid #fca5a5; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-3">Mdl. indskud (kr.)</label>
+        <input class="if-rrs-ctrl-3" type="number" id="compDeposit2" value="{{ include.s2_deposit | default: 100 }}" step="10">
       </div>
-      <div style="flex: 1; min-width: 100px;">
-        <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; color: #9f1239;">Rente (% p.a.)</label>
-        <input type="number" id="compRate2" value="{{ include.s2_rate | default: 2 }}" step="0.5" style="width: 100% !important; padding: 6px; border: 1px solid #fca5a5; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+      <div class="if-rrs-box-5">
+        <label class="if-rrs-label-3">Rente (% p.a.)</label>
+        <input class="if-rrs-ctrl-3" type="number" id="compRate2" value="{{ include.s2_rate | default: 2 }}" step="0.5">
       </div>
     </div>
   </div>
 
   <!-- Key Stats Cards -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;">
+  <div class="if-rrs-box-7">
     
     <!-- Stat Card 1 -->
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="if-rrs-box-8">
       <div>
-        <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #1e40af; margin-bottom: 4px;">Scenarie 1 Slutværdi</div>
-        <div id="statComp1" style="font-size: 18px; font-weight: 800; color: #2563eb;">0 kr.</div>
+        <div class="if-rrs-box-9">Scenarie 1 Slutværdi</div>
+        <div class="if-rrs-box-10" id="statComp1">0 kr.</div>
       </div>
-      <div style="border-top: 1px solid #f1f5f9; margin-top: 8px; padding-top: 6px; font-size: 11px; color: #64748b; text-align: left;">
-        <div>Samlet indskud: <span id="statComp1Deposits" style="font-weight: 600; float: right;">0 kr.</span></div>
-        <div style="margin-top: 2px;">Akk. renter: <span id="statComp1Interest" style="font-weight: 600; float: right; color: #10b981;">0 kr.</span></div>
+      <div class="if-rrs-box-11">
+        <div>Samlet indskud: <span class="if-rrs-txt-3" id="statComp1Deposits">0 kr.</span></div>
+        <div class="if-rrs-box-12">Akk. renter: <span class="if-rrs-txt-4" id="statComp1Interest">0 kr.</span></div>
       </div>
     </div>
 
     <!-- Stat Card 2 -->
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="if-rrs-box-8">
       <div>
-        <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #9f1239; margin-bottom: 4px;">Scenarie 2 Slutværdi</div>
-        <div id="statComp2" style="font-size: 18px; font-weight: 800; color: #dc2626;">0 kr.</div>
+        <div class="if-rrs-box-13">Scenarie 2 Slutværdi</div>
+        <div class="if-rrs-box-14" id="statComp2">0 kr.</div>
       </div>
-      <div style="border-top: 1px solid #f1f5f9; margin-top: 8px; padding-top: 6px; font-size: 11px; color: #64748b; text-align: left;">
-        <div>Samlet indskud: <span id="statComp2Deposits" style="font-weight: 600; float: right;">0 kr.</span></div>
-        <div style="margin-top: 2px;">Akk. renter: <span id="statComp2Interest" style="font-weight: 600; float: right; color: #10b981;">0 kr.</span></div>
+      <div class="if-rrs-box-11">
+        <div>Samlet indskud: <span class="if-rrs-txt-3" id="statComp2Deposits">0 kr.</span></div>
+        <div class="if-rrs-box-12">Akk. renter: <span class="if-rrs-txt-4" id="statComp2Interest">0 kr.</span></div>
       </div>
     </div>
 
     <!-- Stat Card 3 (Difference with splits) -->
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="if-rrs-box-8">
       <div>
-        <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #475569; margin-bottom: 4px;">Forskel</div>
-        <div id="statCompDiff" style="font-size: 18px; font-weight: 800; color: #0f172a;">0 kr.</div>
+        <div class="if-rrs-box-15">Forskel</div>
+        <div class="if-rrs-box-16" id="statCompDiff">0 kr.</div>
       </div>
-      <div style="border-top: 1px solid #f1f5f9; margin-top: 8px; padding-top: 6px; font-size: 11px; color: #64748b; text-align: left;">
-        <div>Forskel i indskud: <span id="statCompDiffDeposits" style="font-weight: 600; float: right;">0 kr.</span></div>
-        <div style="margin-top: 2px;">Forskel i renter: <span id="statCompDiffInterest" style="font-weight: 600; float: right; color: #10b981;">0 kr.</span></div>
+      <div class="if-rrs-box-11">
+        <div>Forskel i indskud: <span class="if-rrs-txt-3" id="statCompDiffDeposits">0 kr.</span></div>
+        <div class="if-rrs-box-12">Forskel i renter: <span class="if-rrs-txt-4" id="statCompDiffInterest">0 kr.</span></div>
       </div>
     </div>
   </div>
 
   <!-- Line Chart comparing totals (Double height: 400px) -->
-  <div style="position: relative; height: 400px; width: 100% !important; margin-bottom: 24px;">
+  <div class="if-rrs-box-17">
     <canvas id="scenarioComparisonChart"></canvas>
   </div>
 
   <!-- Comparison Table -->
-  <div style="overflow-x: auto; margin-bottom: 10px; width: 100% !important;">
-    <table style="width: 100% !important; display: table !important; border-collapse: collapse; text-align: left; font-size: 13px; min-width: 100% !important;">
+  <div class="if-rrs-box-18">
+    <table class="if-rrs-table-1">
       <thead>
-        <tr style="background-color: #e2e8f0; border-bottom: 2px solid #cbd5e1;">
-          <th style="padding: 8px; font-weight: 600;">År</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right; color: #1e40af;">Scenarie 1 (Værdi)</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right; color: #9f1239;">Scenarie 2 (Værdi)</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right;">Forskel</th>
+        <tr class="if-rrs-tr-1">
+          <th class="if-rrs-th-1">År</th>
+          <th class="if-rrs-th-2">Scenarie 1 (Værdi)</th>
+          <th class="if-rrs-th-3">Scenarie 2 (Værdi)</th>
+          <th class="if-rrs-th-4">Forskel</th>
         </tr>
       </thead>
       <tbody id="compTableBody">
@@ -113,7 +113,7 @@
     </table>
   </div>
   
-  <p style="font-size: 11px; color: #64748b; margin-top: 10px; margin-bottom: 0; text-align: center; font-style: italic;">Beregneren tager ikke højde for inflation og skat.</p>
+  <p class="if-rrs-txt-5">Beregneren tager ikke højde for inflation og skat.</p>
 </div>
 
 <!-- Load Chart.js from CDN -->
@@ -223,7 +223,7 @@
     tableRows.forEach((row) => {
       if ((row.year % step === 0) || row.year === years) {
         const tr = document.createElement('tr');
-        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.style.borderBottom = '1px solid var(--mc-border)';
         
         const diffColor = row.isS1Higher ? '#10b981' : '#ef4444';
         const diffPrefix = row.isS1Higher ? '+' : '-';

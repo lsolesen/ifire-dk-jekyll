@@ -1,165 +1,12 @@
 <!-- Styling til at fjerne standard input-pile og styre layout -->
-<style>
-  .rtls-input-clean::-webkit-outer-spin-button,
-  .rtls-input-clean::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .rtls-input-clean[type=number] {
-    -moz-appearance: textfield;
-  }
-  
-  .rtls-scenarios-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .rtls-box {
-    border-radius: 8px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .rtls-box-s1 {
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-top: 4px solid #2563eb;
-  }
-
-  .rtls-box-s2 {
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
-    border-top: 4px solid #dc2626;
-  }
-
-  .rtls-section {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .rtls-section-header {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin-bottom: 2px;
-  }
-
-  .rtls-input-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .rtls-label {
-    display: block; 
-    font-weight: 700; 
-    margin-bottom: 4px; 
-    font-size: 9px; 
-    text-transform: uppercase; 
-  }
-
-  .rtls-input-wrapper {
-    position: relative; 
-    display: flex; 
-    align-items: center;
-  }
-
-  .rtls-input {
-    width: 100% !important; 
-    padding: 6px 26px 6px 8px; 
-    border-radius: 4px; 
-    box-sizing: border-box; 
-    font-size: 13px; 
-    font-weight: 700; 
-    color: #0f172a; 
-    background: #fff; 
-    outline: none; 
-    height: 32px;
-  }
-
-  .rtls-input-s1 { border: 1px solid #93c5fd; }
-  .rtls-input-s2 { border: 1px solid #fca5a5; }
-
-  .rtls-unit {
-    position: absolute; 
-    right: 8px; 
-    font-size: 11px; 
-    font-weight: 700; 
-    color: #64748b; 
-    pointer-events: none;
-  }
-
-  .rtls-period-select {
-    padding: 2px 6px; 
-    font-size: 10px; 
-    font-weight: 700; 
-    color: #334155; 
-    border: 1px solid #cbd5e1; 
-    border-radius: 4px; 
-    background: #fff; 
-    cursor: pointer; 
-    outline: none;
-  }
-
-  .rtls-cards-grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .rtls-math-breakdown {
-    font-size: 10px;
-    margin-top: 12px;
-    background: #f8fafc;
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .rtls-math-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .rtls-math-label { color: #64748b; }
-  .rtls-math-value { color: #334155; font-weight: 700; }
-  .rtls-math-divider { border-top: 1px solid #cbd5e1; margin: 2px 0; }
-
-  /* Vinder / Taber styling til ikoner */
-  .rtls-icon-badge {
-    position: absolute; 
-    top: 14px; 
-    right: 16px; 
-    line-height: 1; 
-    user-select: none;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  /* Mobil-tilpasninger */
-  @media (max-width: 800px) {
-    .rtls-scenarios-grid, .rtls-cards-grid-2 { grid-template-columns: 1fr; }
-    .rtls-input-row { grid-template-columns: 1fr; gap: 8px; }
-  }
-</style>
-
 <!-- Reel Timeløn Sammenligner Dashboard -->
-<div class="rtls-calculator-container" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px auto; max-width: 1000px; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+<div class="rtls-calculator-container if-rtls-box-1">
   
   <!-- Header -->
-  <div style="margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+  <div class="if-rtls-box-2">
     <div>
-      <h3 style="margin: 0 0 4px 0; font-size: 20px; font-weight: 800; color: #0f172a;">⚖️ Sammenlign reel timeløn</h3>
-      <span style="font-size: 12px; color: #64748b; font-weight: 500;">Stil to job eller livsstile direkte op mod hinanden</span>
+      <h3 class="if-rtls-heading-1">⚖️ Sammenlign reel timeløn</h3>
+      <span class="if-rtls-txt-1">Stil to job eller livsstile direkte op mod hinanden</span>
     </div>
   </div>
 
@@ -168,31 +15,31 @@
     
     <!-- ================= SCENARIE 1 (BLÅ) ================= -->
     <div class="rtls-box rtls-box-s1">
-      <h4 style="margin: 0; font-size: 13px; font-weight: 800; color: #1e40af; text-transform: uppercase;">🔹 Scenarie 1 (Job A)</h4>
+      <h4 class="if-rtls-heading-2">🔹 Scenarie 1 (Job A)</h4>
       
       <!-- Løn & Kontrakt -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #1e40af; text-transform: uppercase;">1. Løn & Kontrakt</span>
-          <span style="font-size: 10px; color: #3b82f6;">(Pr. måned)</span>
+          <span class="if-rtls-txt-2">1. Løn & Kontrakt</span>
+          <span class="if-rtls-txt-3">(Pr. måned)</span>
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #1e40af;">Netto Løn</label>
+            <label class="rtls-label if-rtls-label-1">Netto Løn</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_wage | default: '25000' }}" class="rtls-input rtls-input-s1 js-s1-wage">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #1e40af;">Pension</label>
+            <label class="rtls-label if-rtls-label-1">Pension</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_pension | default: '10' }}" class="rtls-input rtls-input-s1 js-s1-pension">
               <span class="rtls-unit">%</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #1e40af;">Timer/md.</label>
+            <label class="rtls-label if-rtls-label-1">Timer/md.</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_hours | default: '160' }}" class="rtls-input rtls-input-s1 js-s1-hours">
               <span class="rtls-unit">t.</span>
@@ -204,7 +51,7 @@
       <!-- Udgifter -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #991b1b; text-transform: uppercase;">2. Udgifter</span>
+          <span class="if-rtls-txt-4">2. Udgifter</span>
           <select class="rtls-period-select js-s1-exp-period">
             <option value="dag" {% if include.s1_exp_period == 'dag' %}selected{% endif %}>Pr. dag</option>
             <option value="uge" {% if include.s1_exp_period == 'uge' %}selected{% endif %}>Pr. uge</option>
@@ -213,21 +60,21 @@
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #475569;">Pendling</label>
+            <label class="rtls-label if-rtls-label-2">Pendling</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_exp_transport | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-exp-transport">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Tøj & pleje</label>
+            <label class="rtls-label if-rtls-label-2">Tøj & pleje</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_exp_clothes | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-exp-clothes">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Andet</label>
+            <label class="rtls-label if-rtls-label-2">Andet</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_exp_other | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-exp-other">
               <span class="rtls-unit">kr.</span>
@@ -239,7 +86,7 @@
       <!-- Ekstra tid -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #854d0e; text-transform: uppercase;">3. Ekstra tid</span>
+          <span class="if-rtls-txt-5">3. Ekstra tid</span>
           <select class="rtls-period-select js-s1-time-period">
             <option value="dag" {% if include.s1_time_period == 'dag' %}selected{% endif %}>Pr. dag</option>
             <option value="uge" {% if include.s1_time_period == 'uge' or include.s1_time_period == nil %}selected{% endif %}>Pr. uge</option>
@@ -248,21 +95,21 @@
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #475569;">Rejsetid</label>
+            <label class="rtls-label if-rtls-label-2">Rejsetid</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_time_transport | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-time-transport">
               <span class="rtls-unit">t.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Afkobling</label>
+            <label class="rtls-label if-rtls-label-2">Afkobling</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_time_relax | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-time-relax">
               <span class="rtls-unit">t.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Udenoms-arb.</label>
+            <label class="rtls-label if-rtls-label-2">Udenoms-arb.</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s1_time_other | default: '0' }}" class="rtls-input rtls-input-s1 js-s1-time-other">
               <span class="rtls-unit">t.</span>
@@ -274,31 +121,31 @@
 
     <!-- ================= SCENARIE 2 (RØD) ================= -->
     <div class="rtls-box rtls-box-s2">
-      <h4 style="margin: 0; font-size: 13px; font-weight: 800; color: #9f1239; text-transform: uppercase;">🔺 Scenarie 2 (Job B)</h4>
+      <h4 class="if-rtls-heading-3">🔺 Scenarie 2 (Job B)</h4>
       
       <!-- Løn & Kontrakt -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #9f1239; text-transform: uppercase;">1. Løn & Kontrakt</span>
-          <span style="font-size: 10px; color: #ef4444;">(Pr. måned)</span>
+          <span class="if-rtls-txt-6">1. Løn & Kontrakt</span>
+          <span class="if-rtls-txt-7">(Pr. måned)</span>
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #9f1239;">Netto Løn</label>
+            <label class="rtls-label if-rtls-label-3">Netto Løn</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_wage | default: '28000' }}" class="rtls-input rtls-input-s2 js-s2-wage">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #9f1239;">Pension</label>
+            <label class="rtls-label if-rtls-label-3">Pension</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_pension | default: '10' }}" class="rtls-input rtls-input-s2 js-s2-pension">
               <span class="rtls-unit">%</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #9f1239;">Timer/md.</label>
+            <label class="rtls-label if-rtls-label-3">Timer/md.</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_hours | default: '160' }}" class="rtls-input rtls-input-s2 js-s2-hours">
               <span class="rtls-unit">t.</span>
@@ -310,7 +157,7 @@
       <!-- Udgifter -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #991b1b; text-transform: uppercase;">2. Udgifter</span>
+          <span class="if-rtls-txt-4">2. Udgifter</span>
           <select class="rtls-period-select js-s2-exp-period">
             <option value="dag" {% if include.s2_exp_period == 'dag' %}selected{% endif %}>Pr. dag</option>
             <option value="uge" {% if include.s2_exp_period == 'uge' %}selected{% endif %}>Pr. uge</option>
@@ -319,21 +166,21 @@
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #475569;">Pendling</label>
+            <label class="rtls-label if-rtls-label-2">Pendling</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_exp_transport | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-exp-transport">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Tøj & pleje</label>
+            <label class="rtls-label if-rtls-label-2">Tøj & pleje</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_exp_clothes | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-exp-clothes">
               <span class="rtls-unit">kr.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Andet</label>
+            <label class="rtls-label if-rtls-label-2">Andet</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_exp_other | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-exp-other">
               <span class="rtls-unit">kr.</span>
@@ -345,7 +192,7 @@
       <!-- Ekstra tid -->
       <div class="rtls-section">
         <div class="rtls-section-header">
-          <span style="font-size: 10px; font-weight: 700; color: #854d0e; text-transform: uppercase;">3. Ekstra tid</span>
+          <span class="if-rtls-txt-5">3. Ekstra tid</span>
           <select class="rtls-period-select js-s2-time-period">
             <option value="dag" {% if include.s2_time_period == 'dag' %}selected{% endif %}>Pr. dag</option>
             <option value="uge" {% if include.s2_time_period == 'uge' or include.s2_time_period == nil %}selected{% endif %}>Pr. uge</option>
@@ -354,21 +201,21 @@
         </div>
         <div class="rtls-input-row">
           <div>
-            <label class="rtls-label" style="color: #475569;">Rejsetid</label>
+            <label class="rtls-label if-rtls-label-2">Rejsetid</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_time_transport | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-time-transport">
               <span class="rtls-unit">t.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Afkobling</label>
+            <label class="rtls-label if-rtls-label-2">Afkobling</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_time_relax | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-time-relax">
               <span class="rtls-unit">t.</span>
             </div>
           </div>
           <div>
-            <label class="rtls-label" style="color: #475569;">Udenoms-arb.</label>
+            <label class="rtls-label if-rtls-label-2">Udenoms-arb.</label>
             <div class="rtls-input-wrapper">
               <input type="text" inputmode="decimal" value="{{ include.s2_time_other | default: '0' }}" class="rtls-input rtls-input-s2 js-s2-time-other">
               <span class="rtls-unit">t.</span>
@@ -384,10 +231,10 @@
   <div class="rtls-cards-grid-2">
     
     <!-- Resultat S1 -->
-    <div style="background-color: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 18px; position: relative;">
+    <div class="if-rtls-box-3">
       <div class="rtls-icon-badge js-s1-badge">🔹</div>
-      <div style="font-size: 11px; font-weight: 800; color: #1e40af; text-transform: uppercase; letter-spacing: 0.05em; padding-right: 45px;">Scenarie 1: Reel Timeløn</div>
-      <div class="js-out-s1-hourly" style="font-size: 36px; font-weight: 900; color: #2563eb; margin-top: 4px; line-height: 1;">0 kr.</div>
+      <div class="if-rtls-box-4">Scenarie 1: Reel Timeløn</div>
+      <div class="js-out-s1-hourly if-rtls-box-5">0 kr.</div>
       
       <!-- S1 Regnskab -->
       <div class="rtls-math-breakdown js-out-s1-breakdown">
@@ -396,10 +243,10 @@
     </div>
 
     <!-- Resultat S2 -->
-    <div style="background-color: #f8fafc; border: 1px solid #fecdd3; border-radius: 8px; padding: 18px; position: relative;">
+    <div class="if-rtls-box-6">
       <div class="rtls-icon-badge js-s2-badge">🔺</div>
-      <div style="font-size: 11px; font-weight: 800; color: #9f1239; text-transform: uppercase; letter-spacing: 0.05em; padding-right: 45px;">Scenarie 2: Reel Timeløn</div>
-      <div class="js-out-s2-hourly" style="font-size: 36px; font-weight: 900; color: #dc2626; margin-top: 4px; line-height: 1;">0 kr.</div>
+      <div class="if-rtls-box-7">Scenarie 2: Reel Timeløn</div>
+      <div class="js-out-s2-hourly if-rtls-box-8">0 kr.</div>
       
       <!-- S2 Regnskab -->
       <div class="rtls-math-breakdown js-out-s2-breakdown">
@@ -410,16 +257,16 @@
   </div>
 
   <!-- VISUALISERING (Chart) -->
-  <div style="position: relative; height: 320px; width: 100% !important;">
+  <div class="if-rtls-box-9">
     <canvas class="js-rtls-chart"></canvas>
   </div>
   
   <!-- Custom Legend til graf -->
-  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; font-size: 11px; font-weight: 600; color: #475569; margin-top: 16px;">
-    <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px;height:12px;background:#bfdbfe;border-radius:2px;"></span> Scenarie 1: Timeløn</div>
-    <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px;height:12px;background:#2563eb;border-radius:2px;"></span> Scenarie 1: Reel Timeløn</div>
-    <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px;height:12px;background:#fecdd3;border-radius:2px;"></span> Scenarie 2: Timeløn</div>
-    <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;"></span> Scenarie 2: Reel Timeløn</div>
+  <div class="if-rtls-box-10">
+    <div class="if-rtls-box-11"><span class="if-rtls-txt-8"></span> Scenarie 1: Timeløn</div>
+    <div class="if-rtls-box-11"><span class="if-rtls-txt-9"></span> Scenarie 1: Reel Timeløn</div>
+    <div class="if-rtls-box-11"><span class="if-rtls-txt-10"></span> Scenarie 2: Timeløn</div>
+    <div class="if-rtls-box-11"><span class="if-rtls-txt-11"></span> Scenarie 2: Reel Timeløn</div>
   </div>
 
 </div>
@@ -590,7 +437,7 @@
               label: 'Timeløn',
               data: [stdHourly1, stdHourly2],
               // Lys blå og Lys rød for Timeløn
-              backgroundColor: ['#bfdbfe', '#fecdd3'], 
+              backgroundColor: ['var(--if-blue-border)', '#fecdd3'], 
               borderRadius: 4
             },
             {

@@ -1,91 +1,91 @@
-<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; margin: 24px 0; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 100% !important; max-width: 100% !important; box-sizing: border-box;" markdown="0">
+<div class="if-behov-box-1" markdown="0">
 
 <!-- 1. HEADER -->
-<div style="border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 20px;">
-<h4 style="margin: 0; font-size: 17px; font-weight: 800; color: #0f172a;">{{ include.title | default: "FIRE Sweet Spot: Udnyt skattegrænserne maksimalt" }}</h4>
-<p style="margin: 4px 0 0 0; font-size: 12.5px; color: #64748b; font-weight: 500; line-height: 1.4;">Se præcis hvor stor en formue du skal opbygge for at maksimere dit skattefrie personfradrag og den lave aktieskat.</p>
+<div class="if-behov-box-2">
+<h4 class="if-behov-heading-1">{{ include.title | default: "FIRE Sweet Spot: Udnyt skattegrænserne maksimalt" }}</h4>
+<p class="if-behov-txt-1">Se præcis hvor stor en formue du skal opbygge for at maksimere dit skattefrie personfradrag og den lave aktieskat.</p>
 </div>
 
 <!-- 2. INDSTILLINGER / INPUTS -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+<div class="if-behov-box-3">
 <div>
-<label style="display: block; font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Civilstand</label>
-<select id="opt-status" onchange="beregnOptimeretBehov()" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 600; font-size: 13px; background:#fff; color: #0f172a;">
+<label class="if-behov-label-1">Civilstand</label>
+<select class="if-behov-ctrl-1" id="opt-status" onchange="beregnOptimeretBehov()">
 <option value="gift" {% if include.status == "gift" %}selected{% endif %}>Gift (2x fradrag & grænser)</option>
 <option value="single" {% if include.status == "single" %}selected{% endif %}>Single (1x fradrag & grænser)</option>
 </select>
 </div>
 
 <div>
-<label style="display: block; font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Afkast: Kapitalindkomst (%)</label>
-<input type="number" step="0.1" id="opt-afkast-kap" value="{{ include.yield_kapital | default: 7.0 }}" oninput="beregnOptimeretBehov()" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 600; font-size: 13px; box-sizing: border-box;">
+<label class="if-behov-label-1">Afkast: Kapitalindkomst (%)</label>
+<input class="if-behov-ctrl-2" type="number" step="0.1" id="opt-afkast-kap" value="{{ include.yield_kapital | default: 7.0 }}" oninput="beregnOptimeretBehov()">
 </div>
 
 <div>
-<label style="display: block; font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Afkast: Aktieindkomst (%)</label>
-<input type="number" step="0.1" id="opt-afkast-akt" value="{{ include.yield_aktie | default: 5.0 }}" oninput="beregnOptimeretBehov()" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 600; font-size: 13px; box-sizing: border-box;">
+<label class="if-behov-label-1">Afkast: Aktieindkomst (%)</label>
+<input class="if-behov-ctrl-2" type="number" step="0.1" id="opt-afkast-akt" value="{{ include.yield_aktie | default: 5.0 }}" oninput="beregnOptimeretBehov()">
 </div>
 </div>
 
 <!-- 3. STORE VISUELLE RESULTAT-KORT -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 24px;">
-<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px; text-align: center;">
-<span style="font-size: 11px; font-weight: 800; color: #1e40af; text-transform: uppercase; display: block;">Månedligt Netto (Udbetalt)</span>
-<span id="opt-netto-mnd" style="font-size: 26px; font-weight: 900; color: #1e3a8a; display: block; margin: 4px 0;">0 kr.</span>
-<span style="font-size: 11.5px; color: #1e40af; font-weight: 500;">Skatteoptimeret passiv indkomst</span>
+<div class="if-behov-box-4">
+<div class="if-behov-box-5">
+<span class="if-behov-txt-2">Månedligt Netto (Udbetalt)</span>
+<span class="if-behov-txt-3" id="opt-netto-mnd">0 kr.</span>
+<span class="if-behov-txt-4">Skatteoptimeret passiv indkomst</span>
 </div>
 
-<div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 16px; text-align: center;">
-<span style="font-size: 11px; font-weight: 800; color: #166534; text-transform: uppercase; display: block;">Nødvendig Total Formue</span>
-<span id="opt-total-formue" style="font-size: 26px; font-weight: 900; color: #15803d; display: block; margin: 4px 0;">0 kr.</span>
-<span style="font-size: 11.5px; color: #166534; font-weight: 500;">Fordelt på to aktivklasser</span>
+<div class="if-behov-box-6">
+<span class="if-behov-txt-5">Nødvendig Total Formue</span>
+<span class="if-behov-txt-6" id="opt-total-formue">0 kr.</span>
+<span class="if-behov-txt-7">Fordelt på to aktivklasser</span>
 </div>
 </div>
 
 <!-- 4. FORDELINGSTABEL (100% BREDDE) -->
-<div style="width: 100% !important; min-width: 100% !important; box-sizing: border-box; border: 1px solid #e2e8f0; border-radius: 8px; overflow-x: auto; margin-bottom: 20px;">
-<table style="width: 100% !important; min-width: 100% !important; border-collapse: collapse; font-size: 13px; text-align: left; display: table !important; margin: 0; table-layout: auto;">
+<div class="if-behov-box-7">
+<table class="if-behov-table-1">
 <thead>
-<tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0; color: #475569; font-size: 10.5px; text-transform: uppercase; font-weight: 800;">
-<th style="padding: 12px 10px;">Aktivklasse & Maksimal Grænse</th>
-<th style="padding: 12px 10px; text-align: right; width: 110px;">Sat afkast</th>
-<th style="padding: 12px 10px; text-align: right; width: 120px;">Årlig Bruttomål</th>
-<th style="padding: 12px 10px; text-align: right; width: 140px;">Investeringskrav</th>
+<tr class="if-behov-tr-1">
+<th class="if-behov-th-1">Aktivklasse & Maksimal Grænse</th>
+<th class="if-behov-th-2">Sat afkast</th>
+<th class="if-behov-th-3">Årlig Bruttomål</th>
+<th class="if-behov-th-4">Investeringskrav</th>
 </tr>
 </thead>
 <tbody>
 <!-- Hovedfokus: Kapitalindkomst -->
-<tr style="border-bottom: 1px solid #e2e8f0; background: #fff;">
-<td style="padding: 14px 10px;">
-<strong style="color: #1e3a8a; display: block; font-size: 14px;">1. Kapitalindkomst (100% Skattefri)</strong>
-<span style="font-size: 11.5px; color: #64748b; display: block; margin-top: 4px; line-height: 1.4;">Målet er at ramme beløbet fra personfradraget (0% skat). Kapitalindkomst er ofte renteindtægter. Typisk fra obligationer eller direkte lån. Fonde uden for Skats positivliste, fx Nordnets Indeks-fonde bliver også kapitalbeskattet. Endelig kan de risikovillige forsøge sig med crowdlending. Realistisk afkast 2-7% årligt.</span>
+<tr class="if-behov-tr-2">
+<td class="if-behov-td-1">
+<strong class="if-behov-txt-8">1. Kapitalindkomst (100% Skattefri)</strong>
+<span class="if-behov-txt-9">Målet er at ramme beløbet fra personfradraget (0% skat). Kapitalindkomst er ofte renteindtægter. Typisk fra obligationer eller direkte lån. Fonde uden for Skats positivliste, fx Nordnets Indeks-fonde bliver også kapitalbeskattet. Endelig kan de risikovillige forsøge sig med crowdlending. Realistisk afkast 2-7% årligt.</span>
 </td>
-<td id="tbl-opt-kap-pct" style="text-align: right; padding: 14px 10px; font-weight: 600; color: #64748b;">0%</td>
-<td id="tbl-opt-kap-brutto" style="text-align: right; padding: 14px 10px; font-weight: 700; color: #1e3a8a;">0 kr.</td>
-<td id="tbl-opt-kap-inv" style="text-align: right; padding: 14px 10px; font-weight: 900; color: #0f172a; font-size: 14px;">0 kr.</td>
+<td class="if-behov-td-2" id="tbl-opt-kap-pct">0%</td>
+<td class="if-behov-td-3" id="tbl-opt-kap-brutto">0 kr.</td>
+<td class="if-behov-td-4" id="tbl-opt-kap-inv">0 kr.</td>
 </tr>
 <!-- Sekundært: Aktieindkomst -->
-<tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc;">
-<td style="padding: 14px 10px;">
-<strong style="color: #065f46; display: block; font-size: 14px;">2. Aktieindkomst (Lav 27% Skat)</strong>
-<span style="font-size: 11.5px; color: #64748b; display: block; margin-top: 4px; line-height: 1.4;">Målet er beskrevet som beløbet op til progressionsgrænsen (27%/42% i skat). Aktieindtægt er kursstigninger og udbytte. Investeres i udbytteaktier eller investeringsforeninger. Realistisk afkast 4-7% årligt.</span>
+<tr class="if-behov-tr-3">
+<td class="if-behov-td-1">
+<strong class="if-behov-txt-10">2. Aktieindkomst (Lav 27% Skat)</strong>
+<span class="if-behov-txt-9">Målet er beskrevet som beløbet op til progressionsgrænsen (27%/42% i skat). Aktieindtægt er kursstigninger og udbytte. Investeres i udbytteaktier eller investeringsforeninger. Realistisk afkast 4-7% årligt.</span>
 </td>
-<td id="tbl-opt-akt-pct" style="text-align: right; padding: 14px 10px; font-weight: 600; color: #64748b;">0%</td>
-<td id="tbl-opt-akt-brutto" style="text-align: right; padding: 14px 10px; font-weight: 700; color: #065f46;">0 kr.</td>
-<td id="tbl-opt-akt-inv" style="text-align: right; padding: 14px 10px; font-weight: 900; color: #0f172a; font-size: 14px;">0 kr.</td>
+<td class="if-behov-td-2" id="tbl-opt-akt-pct">0%</td>
+<td class="if-behov-td-5" id="tbl-opt-akt-brutto">0 kr.</td>
+<td class="if-behov-td-4" id="tbl-opt-akt-inv">0 kr.</td>
 </tr>
 <!-- Total -->
-<tr style="font-weight: 900; background: #f1f5f9; color: #0f172a;">
-<td style="padding: 12px 10px; text-transform: uppercase; font-size: 11.5px;" colspan="2">Samlet Portefølje for at ramme "Sweet Spot"</td>
-<td id="tbl-opt-tot-brutto" style="text-align: right; padding: 12px 10px;">0 kr.</td>
-<td id="tbl-opt-tot-inv" style="text-align: right; padding: 12px 10px; font-size: 14px; color: #15803d;">0 kr.</td>
+<tr class="if-behov-tr-4">
+<td class="if-behov-td-6" colspan="2">Samlet Portefølje for at ramme "Sweet Spot"</td>
+<td class="if-behov-td-7" id="tbl-opt-tot-brutto">0 kr.</td>
+<td class="if-behov-td-8" id="tbl-opt-tot-inv">0 kr.</td>
 </tr>
 </tbody>
 </table>
 </div>
 
 <!-- 5. DYNAMISK STRATEGI-TEKST -->
-<div id="opt-forklaring" style="padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; line-height: 1.5; color: #334155; font-weight: 500;">
+<div class="if-behov-box-8" id="opt-forklaring">
 <!-- Genereres live af JS -->
 </div>
 

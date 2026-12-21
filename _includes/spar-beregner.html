@@ -1,256 +1,11 @@
 <!-- Hent Chart.js fra et sikkert CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-  .sc-clean-input::-webkit-outer-spin-button,
-  .sc-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .sc-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .sc-full-wrapper {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px auto; 
-    width: 100%;
-    max-width: 750px;
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  /* Inputs Grid */
-  .sc-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .sc-input-box-group {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .sc-group-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #166534; 
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 3px;
-    margin-bottom: 2px;
-  }
-
-  .sc-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sc-field label {
-    font-weight: 700;
-    margin-bottom: 2px;
-    font-size: 10.5px;
-    color: #475569;
-  }
-
-  .sc-input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .sc-input-wrapper input {
-    width: 100% !important;
-    padding: 4px 32px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 30px;
-  }
-
-  .sc-input-wrapper span {
-    position: absolute;
-    right: 8px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  /* Custom Dropdown Styling */
-  .sc-dropdown-wrapper {
-    position: relative;
-    width: 100%;
-    margin-bottom: 12px;
-  }
-
-  .sc-dropdown-trigger {
-    background: #ffffff;
-    border: 2px solid #22c55e;
-    border-radius: 8px;
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-    box-sizing: border-box;
-    width: 100%;
-  }
-
-  .sc-dropdown-trigger::after {
-    content: "";
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 5px solid transparent;
-    border-top-color: #16a34a;
-    transition: transform 0.2s;
-  }
-
-  .sc-dropdown-wrapper.sc-open .sc-dropdown-trigger::after {
-    transform: translateY(-75%) rotate(180deg);
-  }
-
-  .sc-dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    margin-top: 4px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    z-index: 50;
-    display: none;
-    max-height: 230px;
-    overflow-y: auto;
-  }
-
-  .sc-dropdown-wrapper.sc-open .sc-dropdown-menu {
-    display: block;
-  }
-
-  .sc-dropdown-item {
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-
-  .sc-dropdown-item:hover { background: #f8fafc; }
-  .sc-dropdown-item.sc-selected { background: #f0fdf4; }
-
-  .sc-item-icon {
-    font-size: 24px;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .sc-item-text {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sc-item-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #1e293b;
-    line-height: 1.2;
-  }
-
-  .sc-item-sub {
-    font-size: 10.5px;
-    color: #64748b;
-    margin-top: 1px;
-  }
-
-  /* Resultat Fliser */
-  .sc-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .sc-stat-tile {
-    border-radius: 6px;
-    padding: 8px 10px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .sc-stat-title {
-    font-size: 9px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-
-  .sc-stat-value {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .sc-chart-panel {
-    min-height: 240px;
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 10px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 12px;
-  }
-
-  .sc-info-box {
-    border-radius: 8px;
-    padding: 12px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #166534;
-    background-color: #f0fdf4;
-    border: 1px solid #bbf7d0;
-  }
-
-  @media (max-width: 750px) {
-    .sc-inputs-grid { grid-template-columns: 1fr; gap: 8px; }
-    .sc-stats-grid { grid-template-columns: 1fr; }
-  }
-</style>
-
 <div markdown="0" class="sc-full-wrapper js-sc-container" data-default-eksempel="{{ include.eksempel | default: 'kirkeskat' }}">
   
   <!-- Overskrift -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-    <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">📈 Hvor meget kan du spare – og investere?</h3>
-    <span style="font-size: 10px; color: #16a34a; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Spareråd til Investering</span>
+  <div class="if-spar-box-1">
+    <h3 class="if-spar-heading-1">📈 Hvor meget kan du spare – og investere?</h3>
+    <span class="if-spar-txt-1">Spareråd til Investering</span>
   </div>
 
   <!-- DROPDOWN EKSEMPEL-VÆLGER -->
@@ -355,7 +110,7 @@
       <div class="sc-field">
         <label>Hvor ofte spares der?</label>
         <div class="sc-input-wrapper">
-          <select class="js-sc-freq" style="width: 100%; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12px; font-weight: 700; color: #0f172a; height: 30px; outline: none; background: #fff;">
+          <select class="js-sc-freq if-spar-ctrl-1">
             <option value="12" selected>Pr. måned (12 gange/år)</option>
             <option value="20">Pr. arbejdsdag (~20 gange/md.)</option>
             <option value="365">Hver dag (365 gange/år)</option>
@@ -386,23 +141,23 @@
 
   <!-- RESULTAT TILE GRID -->
   <div class="sc-stats-grid">
-    <div class="sc-stat-tile" style="border-left: 3px solid #2563eb; background-color: #f0f9ff;">
-      <span class="sc-stat-title" style="color: #1e40af;">Månedlig besparelse</span>
+    <div class="sc-stat-tile if-spar-box-2">
+      <span class="sc-stat-title if-spar-txt-2">Månedlig besparelse</span>
       <span class="js-sc-stat-monthly sc-stat-value">0 kr.</span>
     </div>
-    <div class="sc-stat-tile" style="border-left: 3px solid #16a34a; background-color: #f0fdf4;">
-      <span class="sc-stat-title" style="color: #166534;">Årlig besparelse</span>
+    <div class="sc-stat-tile if-spar-box-3">
+      <span class="sc-stat-title if-spar-txt-3">Årlig besparelse</span>
       <span class="js-sc-stat-annual sc-stat-value">0 kr.</span>
     </div>
-    <div class="sc-stat-tile" style="border-left: 3px solid #15803d; background-color: #f0fdf4;">
-      <span class="sc-stat-title" style="color: #166534;">Investeret Værdi</span>
-      <span class="js-sc-stat-future sc-stat-value" style="color:#14532d;">0 kr.</span>
+    <div class="sc-stat-tile if-spar-box-4">
+      <span class="sc-stat-title if-spar-txt-3">Investeret Værdi</span>
+      <span class="js-sc-stat-future sc-stat-value if-spar-txt-3">0 kr.</span>
     </div>
   </div>
 
   <!-- LIVE GRAF PANEL -->
   <div class="sc-chart-panel">
-    <canvas class="js-sc-canvas" style="width:100%; height:100%; max-height:240px;"></canvas>
+    <canvas class="js-sc-canvas if-spar-canvas-1"></canvas>
   </div>
   
   <!-- DYNAMISK TEKSTKORT -->
@@ -539,7 +294,7 @@
             }
           },
           scales: {
-            y: { ticks: { font: { size: 9 }, callback: function(value) { return formatDkr(value); } }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { size: 9 }, callback: function(value) { return formatDkr(value); } }, grid: { color: 'var(--mc-surface-muted)' } },
             x: { ticks: { font: { size: 9 } }, grid: { display: false } }
           }
         }

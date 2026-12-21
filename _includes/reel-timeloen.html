@@ -1,150 +1,21 @@
 <!-- Styling til at fjerne standard input-pile og styre layout -->
-<style>
-  .rtl-settings-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .rtl-box {
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .rtl-box-header {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin-bottom: 2px;
-  }
-
-  .rtl-input-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .rtl-label {
-    display: block; 
-    font-weight: 700; 
-    margin-bottom: 4px; 
-    font-size: 9px; 
-    text-transform: uppercase; 
-    color: #475569;
-  }
-
-  .rtl-input-wrapper {
-    position: relative; 
-    display: flex; 
-    align-items: center;
-  }
-
-  .rtl-input {
-    width: 100% !important; 
-    padding: 6px 26px 6px 8px; 
-    border: 1px solid #cbd5e1; 
-    border-radius: 4px; 
-    box-sizing: border-box; 
-    font-size: 13px; 
-    font-weight: 700; 
-    color: #0f172a; 
-    background: #fff; 
-    outline: none; 
-    height: 32px;
-  }
-
-  .rtl-unit {
-    position: absolute; 
-    right: 8px; 
-    font-size: 11px; 
-    font-weight: 700; 
-    color: #64748b; 
-    pointer-events: none;
-  }
-
-  .rtl-period-select {
-    padding: 2px 6px; 
-    font-size: 10px; 
-    font-weight: 700; 
-    color: #334155; 
-    border: 1px solid #cbd5e1; 
-    border-radius: 4px; 
-    background: #fff; 
-    cursor: pointer; 
-    outline: none;
-  }
-
-  .rtl-cards-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .rtl-cards-grid-bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .rtl-math-breakdown {
-    font-size: 10px;
-    margin-top: 8px;
-    background: #f8fafc;
-    padding: 6px 8px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .rtl-math-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .rtl-math-label {
-    color: #64748b;
-  }
-  
-  .rtl-math-value {
-    color: #334155;
-    font-weight: 700;
-  }
-
-  /* Mobil-tilpasninger */
-  @media (max-width: 700px) {
-    .rtl-input-row { grid-template-columns: 1fr; gap: 8px; }
-    .rtl-cards-grid-3 { grid-template-columns: 1fr; }
-    .rtl-cards-grid-bottom { grid-template-columns: 1fr; }
-  }
-</style>
-
 <!-- Reel Timelønberegner Dashboard (Omsluttet af unik container-klasse) -->
-<div class="rtl-calculator-container" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px auto; max-width: 900px; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+<div class="rtl-calculator-container if-rtl-box-1">
   
   <!-- Header -->
-  <div style="margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+  <div class="if-rtl-box-2">
     <div>
-      <h3 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #0f172a;">⚖️ Reel Timelønberegner</h3>
-      <span style="font-size: 11px; color: #64748b; font-weight: 500;">Find din sande timeløn efter udgifter og skjult tidsforbrug</span>
+      <h3 class="if-rtl-heading-1">⚖️ Reel Timelønberegner</h3>
+      <span class="if-rtl-txt-1">Find din sande timeløn efter udgifter og skjult tidsforbrug</span>
     </div>
   </div>
 
   <div class="rtl-settings-stack">
     
     <!-- 1. Løn & Kontrakt -->
-    <div class="rtl-box" style="border-left: 3px solid #3b82f6;">
+    <div class="rtl-box if-rtl-box-3">
       <div class="rtl-box-header">
-        <h4 style="margin: 0; font-size: 11px; font-weight: 800; color: #1e3a8a; text-transform: uppercase;">💼 1. Løn & Kontrakt <span style="text-transform: none;">(Pr. måned)</span></h4>
+        <h4 class="if-rtl-heading-2">💼 1. Løn & Kontrakt <span class="if-rtl-txt-2">(Pr. måned)</span></h4>
       </div>
       <div class="rtl-input-row">
         <div>
@@ -172,9 +43,9 @@
     </div>
 
     <!-- 2. Udgifter -->
-    <div class="rtl-box" style="border-left: 3px solid #ef4444;">
+    <div class="rtl-box if-rtl-box-4">
       <div class="rtl-box-header">
-        <h4 style="margin: 0; font-size: 11px; font-weight: 800; color: #991b1b; text-transform: uppercase;">💸 2. Udgifter <span class="js-label-exp-title" style="text-transform: none;">(Pr. måned)</span></h4>
+        <h4 class="if-rtl-heading-3">💸 2. Udgifter <span class="js-label-exp-title if-rtl-txt-2">(Pr. måned)</span></h4>
         <select class="rtl-period-select js-rtl-exp-period">
           <option value="dag" {% if include.exp_period == 'dag' %}selected{% endif %}>Pr. dag</option>
           <option value="uge" {% if include.exp_period == 'uge' %}selected{% endif %}>Pr. uge</option>
@@ -207,9 +78,9 @@
     </div>
 
     <!-- 3. Ekstra Tid -->
-    <div class="rtl-box" style="border-left: 3px solid #eab308;">
+    <div class="rtl-box if-rtl-box-5">
       <div class="rtl-box-header">
-        <h4 style="margin: 0; font-size: 11px; font-weight: 800; color: #854d0e; text-transform: uppercase;">⏳ 3. Ekstra tid <span class="js-label-time-title" style="text-transform: none;">(Pr. uge)</span></h4>
+        <h4 class="if-rtl-heading-4">⏳ 3. Ekstra tid <span class="js-label-time-title if-rtl-txt-2">(Pr. uge)</span></h4>
         <select class="rtl-period-select js-rtl-time-period">
           <option value="dag" {% if include.time_period == 'dag' %}selected{% endif %}>Pr. dag</option>
           <option value="uge" {% if include.time_period == 'uge' or include.time_period == nil %}selected{% endif %}>Pr. uge</option>
@@ -247,23 +118,23 @@
   <div class="rtl-cards-grid-3">
     
     <!-- Nominel timeløn -->
-    <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff;">
-      <div style="font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase;">Standard Timeløn</div>
-      <div class="js-val-standard-hourly" style="font-size: 18px; font-weight: 900; color: #0f172a; margin-top: 4px;">0 kr.</div>
+    <div class="if-rtl-box-6">
+      <div class="if-rtl-box-7">Standard Timeløn</div>
+      <div class="js-val-standard-hourly if-rtl-box-8">0 kr.</div>
       <div class="rtl-math-breakdown js-breakdown-standard"></div>
     </div>
 
     <!-- Reelt Tidsforbrug -->
-    <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff;">
-      <div style="font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase;">Reelt Tidsforbrug</div>
-      <div class="js-val-real-hours" style="font-size: 18px; font-weight: 900; color: #eab308; margin-top: 4px;">0 timer</div>
+    <div class="if-rtl-box-6">
+      <div class="if-rtl-box-7">Reelt Tidsforbrug</div>
+      <div class="js-val-real-hours if-rtl-box-9">0 timer</div>
       <div class="rtl-math-breakdown js-breakdown-hours"></div>
     </div>
 
     <!-- Løn minus udgifter -->
-    <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff;">
-      <div style="font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase;">Løn Minus Udgifter</div>
-      <div class="js-val-real-income" style="font-size: 18px; font-weight: 900; color: #0f172a; margin-top: 4px;">0 kr.</div>
+    <div class="if-rtl-box-6">
+      <div class="if-rtl-box-7">Løn Minus Udgifter</div>
+      <div class="js-val-real-income if-rtl-box-8">0 kr.</div>
       <div class="rtl-math-breakdown js-breakdown-income"></div>
     </div>
 
@@ -272,21 +143,21 @@
   <div class="rtl-cards-grid-bottom">
     
     <!-- Procent Bevaret -->
-    <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; position: relative;">
-      <div style="position: absolute; top: 12px; right: 16px; font-size: 36px; line-height: 1; user-select: none;">📉</div>
+    <div class="if-rtl-box-10">
+      <div class="if-rtl-box-11">📉</div>
       
-      <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; padding-right: 40px;">Beholdt Lønværdi <span style="color:#94a3b8; text-transform: none;">(Total)</span></div>
-      <div class="js-val-rtl-percent" style="font-size: 28px; font-weight: 900; color: #b45309; margin-top: 6px; line-height: 1;">0 %</div>
-      <div style="font-size: 10px; color: #94a3b8; margin-top: 6px;">Andel af din timeløn du reelt får for din tid.</div>
+      <div class="if-rtl-box-12">Beholdt Lønværdi <span class="if-rtl-txt-3">(Total)</span></div>
+      <div class="js-val-rtl-percent if-rtl-box-13">0 %</div>
+      <div class="if-rtl-box-14">Andel af din timeløn du reelt får for din tid.</div>
     </div>
 
     <!-- Reel Timeløn -->
-    <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; border-left: 4px solid #10b981; position: relative;">
-      <div style="position: absolute; top: 12px; right: 16px; font-size: 36px; line-height: 1; user-select: none;">💰</div>
+    <div class="if-rtl-box-15">
+      <div class="if-rtl-box-11">💰</div>
       
-      <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; padding-right: 40px;">Reel Timeløn <span style="color:#94a3b8; text-transform: none;">(Pr. time)</span></div>
-      <div class="js-val-real-hourly" style="font-size: 28px; font-weight: 900; color: #047857; margin-top: 6px; line-height: 1;">0 kr.</div>
-      <div class="rtl-math-breakdown js-breakdown-final" style="margin-top: 10px;"></div>
+      <div class="if-rtl-box-12">Reel Timeløn <span class="if-rtl-txt-3">(Pr. time)</span></div>
+      <div class="js-val-real-hourly if-rtl-box-16">0 kr.</div>
+      <div class="rtl-math-breakdown js-breakdown-final if-rtl-box-17"></div>
     </div>
 
   </div>

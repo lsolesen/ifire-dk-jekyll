@@ -113,6 +113,7 @@ footer:
 
 # Site search
 search: true
+search_provider: "pagefind"
 
 
 # Analytics

@@ -1,142 +1,6 @@
 {% assign type = include.type | downcase %}
 
 <!-- CSS Styling til Depotkortet -->
-<style>
-  .dtk-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 16px;
-    margin: 24px 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .dtk-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #f1f5f9;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-  }
-  .dtk-badge {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .dtk-title {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 800;
-    color: #0f172a;
-  }
-  .dtk-meta-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    background: #f8fafc;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #f1f5f9;
-    margin-bottom: 14px;
-    font-size: 12px;
-  }
-  .dtk-meta-item strong {
-    color: #475569;
-    display: block;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-  .dtk-meta-item span {
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .dtk-section-title {
-    font-size: 11px;
-    font-weight: 800;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-  .dtk-fund-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .dtk-fund-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    font-size: 12px;
-    padding: 10px 12px;
-  }
-  .dtk-fund-info {
-    display: flex;
-    flex-direction: column;
-  }
-  .dtk-fund-name {
-    font-weight: 700;
-    color: #1e293b;
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .dtk-fund-index {
-    font-size: 11px;
-    color: #64748b;
-    font-style: italic;
-    margin-top: 1px;
-    margin-bottom: 2px;
-  }
-  .dtk-fund-aop {
-    font-weight: 800;
-    color: #475569;
-    background: #f1f5f9;
-    padding: 3px 6px;
-    border-radius: 4px;
-    font-size: 11px;
-    letter-spacing: -0.01em;
-  }
-  .dtk-weighted-total-box {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #f1f5f9;
-    border-radius: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #1e293b;
-    border: 1px solid #e2e8f0;
-  }
-
-  /* Specifikke farvetemaer */
-  .dtk-theme-ask .dtk-badge { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-  .dtk-theme-ask .dtk-header { border-bottom-color: #3b82f6; }
-  .dtk-theme-frie .dtk-badge { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-  .dtk-theme-frie .dtk-header { border-bottom-color: #22c55e; }
-  .dtk-theme-frikort .dtk-badge { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-  .dtk-theme-frikort .dtk-header { border-bottom-color: #f59e0b; }
-  .dtk-theme-pension .dtk-badge { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-  .dtk-theme-pension .dtk-header { border-bottom-color: #a855f7; }
-  .dtk-theme-alders .dtk-badge { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
-  .dtk-theme-alders .dtk-header { border-bottom-color: #4f46e5; }
-  .dtk-theme-borne .dtk-badge { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
-  .dtk-theme-borne .dtk-header { border-bottom-color: #0d9488; }
-</style>
-
 <!-- Konfiguration af depotdata -->
 {% if type == "ask" %}
   {% assign theme_class = "dtk-theme-ask" %}
@@ -182,7 +46,7 @@
   {% assign beskrivelse = "Den absolut mest attraktive og låste opsparing til dine børn. Alt afkast og udbytte er 100% skattefrit i hele bindingsperioden. Her kan du frit vælge brede, billige indeksfonde eller ETF'er." %}
 {% endif %}
 
-<div class="dtk-card {{ theme_class }}" markdown="0">
+<div class="dtk-card dtk-card--compact {{ theme_class }}" markdown="0">
   
   <!-- Header -->
   <div class="dtk-header">
@@ -191,7 +55,7 @@
   </div>
 
   <!-- Beskrivelse -->
-  <p style="font-size: 13px; line-height: 1.5; margin: 0 0 12px 0; color: #334155;">
+  <p class="if-dtk-txt-1">
     {{ beskrivelse }}
   </p>
 
@@ -214,7 +78,7 @@
   <div class="dtk-section-title">Min valgte fordeling & vægtning:</div>
   
   <!-- Visuel Stacked Progress Bar baseret på procenter -->
-  <div style="display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-bottom: 12px; background: #e2e8f0;">
+  <div class="if-dtk-box-1">
     {% assign colors = "#3b82f6,#10b981,#f59e0b,#ec4899,#8b5cf6" | split: "," %}
     {% assign color_idx = 0 %}
     {% for alloc in allocs %}
@@ -228,7 +92,7 @@
 
   <!-- Dynamisk allokerings-kommentar placeret præcis under baren -->
   {% if include.comment %}
-  <div style="font-size: 12.5px; color: #64748b; margin: -4px 0 14px 0; font-weight: 500; line-height: 1.4;">
+  <div class="if-dtk-box-2">
     {{ include.comment }}
   </div>
   {% endif %}
@@ -256,21 +120,21 @@
         {% assign total_weighted_aop = total_weighted_aop | plus: contrib %}
         
         <div class="dtk-fund-item" style="border-left: 4px solid {{ colors[forloop.index0] }};">
-          <div style="display: flex; align-items: center; flex-grow: 1;">
+          <div class="if-dtk-box-3">
             <div style="font-size: 22px; font-weight: 800; color: {{ colors[forloop.index0] }}; padding-right: 14px; min-width: 55px; line-height: 1; display: flex; align-items: center;">
               {{ pct }}%
             </div>
             <div class="dtk-fund-info">
               <span class="dtk-fund-name">
                 {{ found_fund.navn }}
-                <span style="font-size: 9.5px; color: #475569; font-weight: 800; background: #f1f5f9; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; margin-left: 4px; border: 1px solid #e2e8f0; font-family: system-ui, sans-serif;">{{ found_fund.ticker }}</span>
+                <span class="if-dtk-txt-2">{{ found_fund.ticker }}</span>
               </span>
               <span class="dtk-fund-index">Tracking: {{ found_fund.indeks }}</span>
-              <div style="font-size: 11px; color: #475569; font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 1px;">
+              <div class="if-dtk-box-4">
                 <span>{%- if found_fund.skatteprincip == "Realisation" -%}⏳ Realisation{%- else -%}📊 Lagerskat{%- endif -%}</span>
-                <span style="color: #cbd5e1;">&middot;</span>
+                <span class="if-dtk-txt-3">&middot;</span>
                 <span>{%- if found_fund.skattetype == "Aktieskat" -%}📈 Aktieskat{%- else -%}💼 Kapitalindkomst{%- endif -%}</span>
-                <span style="color: #cbd5e1;">&middot;</span>
+                <span class="if-dtk-txt-3">&middot;</span>
                 <span>{%- if found_fund.udbytte contains "Akkumulerende" -%}🔄 Akk.{%- else -%}💰 Udbytte{%- endif -%}</span>
               </div>
             </div>
@@ -283,8 +147,8 @@
     <!-- Udregn og vis den samlede vægtede ÅOP -->
     {% assign final_weighted_aop = total_weighted_aop | divided_by: 100.0 %}
     <div class="dtk-weighted-total-box">
-      <span style="color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 0.02em;">Samlet pris for dette setup:</span>
-      <span style="color: #0f172a; font-size: 13px;">Vægtet ÅOP: <strong>{{ final_weighted_aop | round: 2 }}%</strong></span>
+      <span class="if-dtk-txt-4">Samlet pris for dette setup:</span>
+      <span class="if-dtk-txt-5">Vægtet ÅOP: <strong>{{ final_weighted_aop | round: 2 }}%</strong></span>
     </div>
   </div>
 
@@ -316,14 +180,14 @@
           <div class="dtk-fund-info">
             <span class="dtk-fund-name">
               {{ fund.navn }}
-              <span style="font-size: 9.5px; color: #475569; font-weight: 800; background: #f1f5f9; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; margin-left: 4px; border: 1px solid #e2e8f0; font-family: system-ui, sans-serif;">{{ fund.ticker }}</span>
+              <span class="if-dtk-txt-2">{{ fund.ticker }}</span>
             </span>
             <span class="dtk-fund-index">Tracking: {{ fund.indeks }}</span>
-            <div style="font-size: 11px; color: #475569; font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 1px;">
+            <div class="if-dtk-box-4">
               <span>{%- if fund.skatteprincip == "Realisation" -%}⏳ Realisation{%- else -%}📊 Lagerskat{%- endif -%}</span>
-              <span style="color: #cbd5e1;">&middot;</span>
+              <span class="if-dtk-txt-3">&middot;</span>
               <span>{%- if fund.skattetype == "Aktieskat" -%}📈 Aktieskat{%- else -%}💼 Kapitalindkomst{%- endif -%}</span>
-              <span style="color: #cbd5e1;">&middot;</span>
+              <span class="if-dtk-txt-3">&middot;</span>
               <span>{%- if fund.udbytte contains "Akkumulerende" -%}🔄 Akk.{%- else -%}💰 Udbytte{%- endif -%}</span>
             </div>
           </div>
@@ -333,7 +197,7 @@
     {% endfor %}
 
     {% if match_count == 0 %}
-      <div style="font-size: 12px; color: #64748b; font-style: italic;">Ingen fonde i kartoteket matcher i øjeblikket denne depottype.</div>
+      <div class="if-dtk-box-5">Ingen fonde i kartoteket matcher i øjeblikket denne depottype.</div>
     {% endif %}
   </div>
   {% endif %}

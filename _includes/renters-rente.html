@@ -1,59 +1,59 @@
 <!-- Renters Rente Beregner Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px 0; max-width: 100%; box-sizing: border-box;">
+<div class="if-rr-box-1">
   
-  <h3 style="margin-top: 0; margin-bottom: 16px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; font-size: 18px; font-weight: 700;">Udregn dit afkast (Renters rente)</h3>
+  <h3 class="if-rr-heading-1">Udregn dit afkast (Renters rente)</h3>
   
   <!-- Step 1: Compact Inputs -->
-  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; color: #475569;">Startbeløb (kr.)</label>
-      <input type="number" id="rrStart" value="{{ include.base | default: 1000 }}" step="500" style="width: 100% !important; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+  <div class="if-rr-box-2">
+    <div class="if-rr-box-3">
+      <label class="if-rr-label-1">Startbeløb (kr.)</label>
+      <input class="if-rr-ctrl-1" type="number" id="rrStart" value="{{ include.base | default: 1000 }}" step="500">
     </div>
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; color: #475569;">Mdl. indskud (kr.)</label>
-      <input type="number" id="rrDeposit" value="{{ include.deposit | default: 20 }}" step="10" style="width: 100% !important; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+    <div class="if-rr-box-3">
+      <label class="if-rr-label-1">Mdl. indskud (kr.)</label>
+      <input class="if-rr-ctrl-1" type="number" id="rrDeposit" value="{{ include.deposit | default: 20 }}" step="10">
     </div>
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; color: #475569;">Rente (% p.a.)</label>
-      <input type="number" id="rrRate" value="{{ include.rate | default: 5 }}" step="0.1" style="width: 100% !important; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+    <div class="if-rr-box-3">
+      <label class="if-rr-label-1">Rente (% p.a.)</label>
+      <input class="if-rr-ctrl-1" type="number" id="rrRate" value="{{ include.rate | default: 5 }}" step="0.1">
     </div>
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; color: #475569;">Tidshorisont (år)</label>
-      <input type="number" id="rrYears" value="{{ include.years | default: 30 }}" step="1" style="width: 100% !important; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+    <div class="if-rr-box-3">
+      <label class="if-rr-label-1">Tidshorisont (år)</label>
+      <input class="if-rr-ctrl-1" type="number" id="rrYears" value="{{ include.years | default: 30 }}" step="1">
     </div>
   </div>
 
   <!-- Step 2: Key Stats Cards -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;">
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-      <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #64748b; margin-bottom: 4px;">Samlet værdi</div>
-      <div id="statTotal" style="font-size: 18px; font-weight: 800; color: #008000;">0 kr.</div>
+  <div class="if-rr-box-4">
+    <div class="if-rr-box-5">
+      <div class="if-rr-box-6">Samlet værdi</div>
+      <div class="if-rr-box-7" id="statTotal">0 kr.</div>
     </div>
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-      <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #64748b; margin-bottom: 4px;">Total indskudt</div>
-      <div id="statDeposits" style="font-size: 18px; font-weight: 700; color: #ffa500;">0 kr.</div>
+    <div class="if-rr-box-5">
+      <div class="if-rr-box-6">Total indskudt</div>
+      <div class="if-rr-box-8" id="statDeposits">0 kr.</div>
     </div>
-    <div style="background-color: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-      <div style="font-size: 11px; text-transform: uppercase; font-weight: 600; color: #64748b; margin-bottom: 4px;">Total renter</div>
-      <div id="statInterest" style="font-size: 18px; font-weight: 700; color: #008000;">0 kr.</div>
+    <div class="if-rr-box-5">
+      <div class="if-rr-box-6">Total renter</div>
+      <div class="if-rr-box-9" id="statInterest">0 kr.</div>
     </div>
   </div>
 
   <!-- Step 3: Stacked Bar Chart (Double height: 400px) -->
-  <div style="position: relative; height: 400px; width: 100% !important; margin-bottom: 24px;">
+  <div class="if-rr-box-10">
     <canvas id="compoundChart"></canvas>
   </div>
 
   <!-- Step 4: Yearly breakdown table -->
-  <div style="overflow-x: auto; margin-bottom: 10px; width: 100% !important;">
-    <table style="width: 100% !important; display: table !important; border-collapse: collapse; text-align: left; font-size: 13px; min-width: 100% !important;">
+  <div class="if-rr-box-11">
+    <table class="if-rr-table-1">
       <thead>
-        <tr style="background-color: #e2e8f0; border-bottom: 2px solid #cbd5e1;">
-          <th style="padding: 8px; font-weight: 600;">År</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right;">Hovedstol</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right;">Eget indskud</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right;">Akkumulerede renter</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right;">Slutværdi</th>
+        <tr class="if-rr-tr-1">
+          <th class="if-rr-th-1">År</th>
+          <th class="if-rr-th-2">Hovedstol</th>
+          <th class="if-rr-th-2">Eget indskud</th>
+          <th class="if-rr-th-2">Akkumulerede renter</th>
+          <th class="if-rr-th-2">Slutværdi</th>
         </tr>
       </thead>
       <tbody id="rrTableBody">
@@ -62,7 +62,7 @@
     </table>
   </div>
   
-  <p style="font-size: 11px; color: #64748b; margin-top: 10px; margin-bottom: 0; text-align: center; font-style: italic;">Beregneren tager ikke højde for inflation og skat.</p>
+  <p class="if-rr-txt-1">Beregneren tager ikke højde for inflation og skat.</p>
 </div>
 
 <!-- Load Chart.js from CDN -->
@@ -138,7 +138,7 @@
     tableRows.forEach((row, idx) => {
       if ((row.year % step === 0) || row.year === years) {
         const tr = document.createElement('tr');
-        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.style.borderBottom = '1px solid var(--mc-border)';
         tr.innerHTML = `
           <td style="padding: 8px; font-weight: 600;">År ${row.year}</td>
           <td style="padding: 8px; text-align: right;">${formatDKK(row.principal)}</td>

@@ -1,169 +1,15 @@
 <!-- Hent Chart.js fra et sikkert CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-  .cfcal-clean-input::-webkit-outer-spin-button,
-  .cfcal-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .cfcal-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .cfcal-full-wrapper {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px 0; 
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  .cfcal-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-
-  .cfcal-input-group-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .cfcal-group-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #2563eb; 
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 3px;
-    margin-bottom: 2px;
-  }
-
-  .cfcal-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .cfcal-field label {
-    font-weight: 700;
-    margin-bottom: 2px;
-    font-size: 11px;
-    color: #475569;
-  }
-
-  .cfcal-input-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .cfcal-input-box input {
-    width: 100% !important;
-    padding: 4px 32px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 30px;
-  }
-
-  .cfcal-input-box span {
-    position: absolute;
-    right: 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  /* Det nye 2x3 Resultat Dashboard Grid */
-  .cfcal-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .cfcal-stat-tile {
-    border-radius: 6px;
-    padding: 8px 12px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .cfcal-stat-title {
-    font-size: 9px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    letter-spacing: 0.02em;
-  }
-
-  .cfcal-stat-value {
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .cfcal-chart-panel {
-    min-height: 280px;
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 12px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 12px;
-  }
-
-  .cfcal-info-box {
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #1e40af;
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
-  }
-
-  @media (max-width: 768px) {
-    .cfcal-stats-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 820px) {
-    .cfcal-inputs-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-</style>
-
 <div markdown="0" class="cfcal-full-wrapper">
   
   <!-- Overskrift -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-    <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">Coast FIRE Scenarie-Model</h3>
-    <span style="font-size: 10px; color: #2563eb; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Fuld Definition</span>
+  <div class="if-cf-box-1">
+    <h3 class="if-cf-heading-1">Coast FIRE Scenarie-Model</h3>
+    <span class="if-cf-txt-1">Fuld Definition</span>
   </div>
 
   <!-- DEFINITIONSBOKS: Hvad vil det sige at coaste? -->
-  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; color: #475569; line-height: 1.45;">
+  <div class="if-cf-box-2">
     💡 <strong>Hvad betyder det at "coaste"?</strong> Det betyder, at dine investeringer har nået et kritisk knækpunkt. Herfra behøver du <em>overhovedet ikke</em> at spare mere op selv. Renters rente vil få din formue til at rulle helt i mål til dine sluttal på autopilot – du skal blot tjene nok på dit arbejde til at dække dine løbende, daglige udgifter nu og her.
   </div>
 
@@ -227,30 +73,30 @@
   <div class="cfcal-stats-grid">
     
     <!-- RÆKKE 1: BASIS SCENARIET (Grøn tone) -->
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #22c55e; background-color: #f0fdf4;">
-      <span class="cfcal-stat-title" style="color: #166534;">Coast mål nu (Basis)</span>
+    <div class="cfcal-stat-tile if-cf-box-3">
+      <span class="cfcal-stat-title if-cf-txt-2">Coast mål nu (Basis)</span>
       <span class="js-cf-stat-coast-min-today cfcal-stat-value">0 kr.</span>
     </div>
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #16a34a; background-color: #f0fdf4;">
-      <span class="cfcal-stat-title" style="color: #166534;">Endeligt FIRE mål (Basis)</span>
+    <div class="cfcal-stat-tile if-cf-box-4">
+      <span class="cfcal-stat-title if-cf-txt-2">Endeligt FIRE mål (Basis)</span>
       <span class="js-cf-stat-target-min cfcal-stat-value">0 kr.</span>
     </div>
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #15803d; background-color: #f0fdf4;">
-      <span class="cfcal-stat-title" style="color: #166534;">Coast alder (Basis)</span>
+    <div class="cfcal-stat-tile if-cf-box-5">
+      <span class="cfcal-stat-title if-cf-txt-2">Coast alder (Basis)</span>
       <span class="js-cf-stat-age-min cfcal-stat-value">Regner...</span>
     </div>
 
     <!-- RÆKKE 2: DRØMME SCENARIET (Blå tone) -->
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #3b82f6; background-color: #f0f9ff;">
-      <span class="cfcal-stat-title" style="color: #1e40af;">Coast mål nu (Drøm)</span>
+    <div class="cfcal-stat-tile if-cf-box-6">
+      <span class="cfcal-stat-title if-cf-txt-3">Coast mål nu (Drøm)</span>
       <span class="js-cf-stat-coast-max-today cfcal-stat-value">0 kr.</span>
     </div>
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #2563eb; background-color: #f0f9ff;">
-      <span class="cfcal-stat-title" style="color: #1e40af;">Endeligt FIRE mål (Drøm)</span>
+    <div class="cfcal-stat-tile if-cf-box-7">
+      <span class="cfcal-stat-title if-cf-txt-3">Endeligt FIRE mål (Drøm)</span>
       <span class="js-cf-stat-target-max cfcal-stat-value">0 kr.</span>
     </div>
-    <div class="cfcal-stat-tile" style="border-left: 3px solid #1e40af; background-color: #f0f9ff;">
-      <span class="cfcal-stat-title" style="color: #1e40af;">Coast alder (Drøm)</span>
+    <div class="cfcal-stat-tile if-cf-box-8">
+      <span class="cfcal-stat-title if-cf-txt-3">Coast alder (Drøm)</span>
       <span class="js-cf-stat-age-max cfcal-stat-value">Regner...</span>
     </div>
 
@@ -258,7 +104,7 @@
 
   <!-- LIVE GRAF PANEL -->
   <div class="cfcal-chart-panel">
-    <canvas class="js-cf-canvas" style="width:100%; height:100%; max-height:300px;"></canvas>
+    <canvas class="js-cf-canvas if-cf-canvas-1"></canvas>
   </div>
   
   <!-- DYNAMISK KONKLUSIONSKORT -->
@@ -430,7 +276,7 @@
             }
           },
           scales: {
-            y: { ticks: { font: { size: 9 }, callback: function(value) { return value / 1000000 + ' mio.'; } }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { size: 9 }, callback: function(value) { return value / 1000000 + ' mio.'; } }, grid: { color: 'var(--mc-surface-muted)' } },
             x: { ticks: { font: { size: 9 } }, grid: { display: false } }
           }
         }

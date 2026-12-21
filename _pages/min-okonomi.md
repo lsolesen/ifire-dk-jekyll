@@ -112,7 +112,7 @@ Her styrer jeg de penge, der går til det faste forbrug og hverdagen. Jeg bruger
   Revolut giver lidt billigere vekselgebyrer mellem valutaer den gratis udgave og hævning i automater. Det har jeg ofte udnyttet på rejser.
 </details>
 
-</details class="faq" markdown="1">
+<details class="faq" markdown="1">
   <summary>📥 Paypal</summary>
 
   Her lander min indtægt fra reklamer. Jeg bruger den i sjældne tilfælde til at betale for ting og sager.

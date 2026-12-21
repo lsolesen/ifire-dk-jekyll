@@ -1,158 +1,13 @@
-<style>
-  .efcal-clean-input::-webkit-outer-spin-button,
-  .efcal-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .efcal-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .efcal-full-wrapper {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px 0; 
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  .efcal-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-
-  .efcal-input-group-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .efcal-group-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #0d9488; /* Flot teal-grøn farve for finansiel tryghed */
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 3px;
-    margin-bottom: 2px;
-  }
-
-  .efcal-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .efcal-field label {
-    font-weight: 700;
-    margin-bottom: 2px;
-    font-size: 11px;
-    color: #475569;
-  }
-
-  .efcal-input-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .efcal-input-box input {
-    width: 100% !important;
-    padding: 4px 32px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 30px;
-  }
-
-  .efcal-input-box span {
-    position: absolute;
-    right: 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  /* Resultat Dashboard Grid */
-  .efcal-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .efcal-stat-tile {
-    border-radius: 6px;
-    padding: 10px 12px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background-color: #f1f5f9;
-  }
-
-  .efcal-stat-title {
-    font-size: 9px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    letter-spacing: 0.02em;
-  }
-
-  .efcal-stat-value {
-    font-size: 15px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .efcal-info-box {
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #115e59;
-    background-color: #f0fdfa;
-    border: 1px solid #99f6e4;
-  }
-
-  @media (max-width: 768px) {
-    .efcal-stats-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 820px) {
-    .efcal-inputs-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-</style>
-
 <div markdown="0" class="efcal-full-wrapper">
   
   <!-- Overskrift -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-    <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">Emergency Fund Beregner</h3>
-    <span style="font-size: 10px; color: #0d9488; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Likviditet & Tryghed</span>
+  <div class="if-ef-box-1">
+    <h3 class="if-ef-heading-1">Emergency Fund Beregner</h3>
+    <span class="if-ef-txt-1">Likviditet & Tryghed</span>
   </div>
 
   <!-- DEFINITIONSBOKS -->
-  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; color: #475569; line-height: 1.45;">
+  <div class="if-ef-box-2">
     🛡️ <strong>Hvorfor en nødopsparing?</strong> En solid nødopsparing beskytter din langsigtede investeringsplan. Hvis bilen bryder sammen, eller du mister dit job, sikrer nødopsparingen, at du ikke bliver tvunget til at sælge ud af dine aktier på et uheldigt tidspunkt i et faldende marked.
   </div>
 
@@ -202,21 +57,21 @@
 
   <!-- DASHBOARD RESULTAT-GRID (2x2) -->
   <div class="efcal-stats-grid">
-    <div class="efcal-stat-tile" style="border-left: 3px solid #64748b;">
+    <div class="efcal-stat-tile if-ef-box-3">
       <span class="efcal-stat-title">Samlede månedlige udgifter</span>
       <span class="js-ef-total-expenses efcal-stat-value">0 kr.</span>
     </div>
-    <div class="efcal-stat-tile" style="border-left: 3px solid #f59e0b;">
+    <div class="efcal-stat-tile if-ef-box-4">
       <span class="efcal-stat-title">Reelt månedligt træk v. arbejdsløshed</span>
       <span class="js-ef-net-draw efcal-stat-value">0 kr.</span>
     </div>
-    <div class="efcal-stat-tile" style="border-left: 3px solid #06b6d4;">
+    <div class="efcal-stat-tile if-ef-box-5">
       <span class="efcal-stat-title">Måneds-buffer i alt</span>
       <span class="js-ef-time-buffer efcal-stat-value">0 kr.</span>
     </div>
-    <div class="efcal-stat-tile" style="background-color: #f0fdfa; border-left: 3px solid #0d9488;">
-      <span class="efcal-stat-title" style="color: #115e59;">Dit Emergency Fund Mål (Total)</span>
-      <span class="js-ef-final-target efcal-stat-value" style="color: #115e59; font-size: 18px;">0 kr.</span>
+    <div class="efcal-stat-tile if-ef-box-6">
+      <span class="efcal-stat-title if-ef-txt-2">Dit Emergency Fund Mål (Total)</span>
+      <span class="js-ef-final-target efcal-stat-value if-ef-txt-3">0 kr.</span>
     </div>
   </div>
   

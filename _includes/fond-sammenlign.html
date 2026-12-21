@@ -5,44 +5,20 @@
 {% endcomment %}
 
 {% assign ticker_array = include.fonde | split: "," %}
-
-<style>
-  .matrix-wrapper table {
-    width: 100%; 
-    border-collapse: collapse; 
-    font-family: system-ui, sans-serif; 
-    font-size: 14px; 
-    text-align: left; 
-    background: #fff;
-  }
-  @media screen and (max-width: 600px) {
-    .matrix-wrapper {
-      overflow-x: auto !important;
-    }
-    .matrix-wrapper table {
-      font-size: 11px;
-      min-width: 550px; /* Tvinger kun scroll på små mobilskærme, så teksten ikke maser */
-    }
-    .matrix-wrapper th, .matrix-wrapper td {
-      padding: 8px 6px !important;
-    }
-  }
-</style>
-
-<div class="matrix-wrapper" markdown="0" style="width: 100%; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden;">
+<div class="matrix-wrapper if-matrix-box-1" markdown="0">
   <table>
     
     <!-- Tabel-header med fondenes navne -->
     <thead>
-      <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-        <th style="padding: 14px 16px; font-weight: 700; color: #475569; width: 18%;">Egenskab</th>
+      <tr class="if-matrix-tr-1">
+        <th class="if-matrix-th-1" style="width: 18%;">Egenskab</th>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <th style="padding: 14px 16px; font-weight: 800; color: #0f172a; border-left: 1px solid #e2e8f0; text-align: center;">
-                <div style="font-size: 11px; color: #2563eb; font-weight: 700; text-transform: uppercase;">{{ fond.ticker }}</div>
-                <div style="font-size: 14px; margin-top: 2px; line-height: 1.2;">{{ fond.navn }}</div>
+              <th class="if-matrix-th-2">
+                <div class="if-matrix-box-2">{{ fond.ticker }}</div>
+                <div class="if-matrix-box-3">{{ fond.navn }}</div>
               </th>
             {% endif %}
           {% endfor %}
@@ -52,52 +28,52 @@
     
     <tbody>
       <!-- Række 1: ÅOP -->
-      <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f0fdf4;">
-        <td style="padding: 12px 16px; font-weight: 800; color: #166534;">ÅOP</td>
+      <tr class="if-matrix-tr-2">
+        <td class="if-matrix-td-1">ÅOP</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; text-align: center; font-size: 16px; font-weight: 900; color: #15803d; border-left: 1px solid #cbd5e1;">{{ fond.aop }}</td>
+              <td class="if-matrix-td-2">{{ fond.aop }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}
       </tr>
 
       <!-- Række 2: Underliggende Indeks -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Benchmark</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Benchmark</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #475569; font-style: italic; line-height: 1.3;">{{ fond.indeks }}</td>
+              <td class="if-matrix-td-4">{{ fond.indeks }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}
       </tr>
 
       <!-- Række 3: Dækning -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Dækning</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Dækning</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #0f172a; font-weight: 500; line-height: 1.3;">{{ fond.eksponering }}</td>
+              <td class="if-matrix-td-5">{{ fond.eksponering }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}
       </tr>
 
       <!-- Række 4: Skatteprincip -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Princip</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Princip</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #334155;">
+              <td class="if-matrix-td-6">
                 {%- if fond.skatteprincip == "Realisation" -%}⏳ Realise{%- else -%}📊 Lager{%- endif -%}
               </td>
             {% endif %}
@@ -106,13 +82,13 @@
       </tr>
 
       <!-- Række 5: Beskatningstype -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Skattetype</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Skattetype</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #334155;">
+              <td class="if-matrix-td-6">
                 {%- if fond.skattetype == "Aktieskat" -%}📈 Aktie{%- else -%}💼 Kap.{%- endif -%}
               </td>
             {% endif %}
@@ -121,13 +97,13 @@
       </tr>
 
       <!-- Række 6: Udbyttetype -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Udbytte</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Udbytte</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #334155; line-height: 1.2;">
+              <td class="if-matrix-td-7">
                 {%- if fond.udbytte contains "Akkumulerende" -%}🔄 Akk.{%- else -%}💰 Udb.{%- endif -%}
               </td>
             {% endif %}
@@ -136,35 +112,35 @@
       </tr>
 
       <!-- Række 7: Handelsvaluta -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Valuta</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Valuta</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; text-align: center; border-left: 1px solid #e2e8f0; font-weight: 600; color: #475569;">{{ fond.valuta }}</td>
+              <td class="if-matrix-td-8">{{ fond.valuta }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}
       </tr>
 
       <!-- Række 8: Morningstar Rating -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Morningstar</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Morningstar</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; text-align: center; border-left: 1px solid #e2e8f0; color: #eab308; font-size: 15px;">
+              <td class="if-matrix-td-9">
                 {% assign rating = fond.morningstar | plus: 0 | floor %}
                 {% if rating > 0 %}
                   {% for i in (1..rating) %}★{% endfor %}
                   {% assign empty_stars = 5 | minus: rating %}
                   {% if empty_stars > 0 %}
-                    <span style="color: #e2e8f0;">{% for i in (1..empty_stars) %}★{% endfor %}</span>
+                    <span class="if-matrix-txt-1">{% for i in (1..empty_stars) %}★{% endfor %}</span>
                   {% endif %}
                 {% else %}
-                  <span style="color: #94a3b8; font-size: 12px; font-style: italic;">Ingen</span>
+                  <span class="if-matrix-txt-2">Ingen</span>
                 {% endif %}
               </td>
             {% endif %}
@@ -173,13 +149,13 @@
       </tr>
 
       <!-- Række 9: Kommentar -->
-      <tr style="border-bottom: 1px solid #f1f5f9;">
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">Kommentar</td>
+      <tr class="if-matrix-tr-3">
+        <td class="if-matrix-td-3">Kommentar</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; border-left: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.45;">{{ fond.kommentar }}</td>
+              <td class="if-matrix-td-10">{{ fond.kommentar }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}
@@ -187,12 +163,12 @@
 
       <!-- Række 10: ISIN -->
       <tr>
-        <td style="padding: 12px 16px; font-weight: 700; color: #475569; background: #f8fafc;">ISIN</td>
+        <td class="if-matrix-td-3">ISIN</td>
         {% for raw_ticker in ticker_array %}
           {% assign t = raw_ticker | strip %}
           {% for fond in site.data.fonde %}
             {% if fond.ticker == t %}
-              <td style="padding: 12px 16px; text-align: center; border-left: 1px solid #e2e8f0; font-family: monospace; font-size: 11px; color: #94a3b8;">{{ fond.isin }}</td>
+              <td class="if-matrix-td-11">{{ fond.isin }}</td>
             {% endif %}
           {% endfor %}
         {% endfor %}

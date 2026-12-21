@@ -1,48 +1,48 @@
 <!-- Interactive Tool Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 24px 0; max-width: 100%; box-sizing: border-box;">
+<div class="if-omk-box-1">
   
   <!-- Row 1: Global Settings (Compact & Dynamic) -->
-  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-    <div style="flex: 1; min-width: 100px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; color: #475569;">Startbeløb (kr.)</label>
-      <input type="number" id="calcStart" value="{{ include.start | default: 100000 }}" step="5000" style="width: 100% !important; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+  <div class="if-omk-box-2">
+    <div class="if-omk-box-3">
+      <label class="if-omk-label-1">Startbeløb (kr.)</label>
+      <input class="if-omk-ctrl-1" type="number" id="calcStart" value="{{ include.start | default: 100000 }}" step="5000">
     </div>
-    <div style="flex: 1; min-width: 100px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; color: #475569;">Markedsafkast (%)</label>
-      <input type="number" id="calcReturn" value="{{ include.afkast | default: 7 }}" step="0.5" style="width: 100% !important; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-omk-box-3">
+      <label class="if-omk-label-1">Markedsafkast (%)</label>
+      <input class="if-omk-ctrl-1" type="number" id="calcReturn" value="{{ include.afkast | default: 7 }}" step="0.5">
     </div>
-    <div style="flex: 1; min-width: 100px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; color: #475569;">Tidshorisont (år)</label>
-      <input type="number" id="calcYears" value="{{ include.aar | default: 30 }}" step="1" style="width: 100% !important; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-omk-box-3">
+      <label class="if-omk-label-1">Tidshorisont (år)</label>
+      <input class="if-omk-ctrl-1" type="number" id="calcYears" value="{{ include.aar | default: 30 }}" step="1">
     </div>
   </div>
 
   <!-- Row 2: Three Editable Funds (Compact & Dynamic) -->
-  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; background-color: #f1f5f9; padding: 10px; border-radius: 6px;">
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; color: #10b981;">Fond 1 ÅOP (%)</label>
-      <input type="number" id="calcAop1" value="{{ include.aop1 | default: 0.17 }}" step="0.01" style="width: 100% !important; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+  <div class="if-omk-box-4">
+    <div class="if-omk-box-5">
+      <label class="if-omk-label-2">Fond 1 ÅOP (%)</label>
+      <input class="if-omk-ctrl-2" type="number" id="calcAop1" value="{{ include.aop1 | default: 0.17 }}" step="0.01">
     </div>
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; color: #3b82f6;">Fond 2 ÅOP (%)</label>
-      <input type="number" id="calcAop2" value="{{ include.aop2 | default: 0.50 }}" step="0.01" style="width: 100% !important; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-omk-box-5">
+      <label class="if-omk-label-3">Fond 2 ÅOP (%)</label>
+      <input class="if-omk-ctrl-2" type="number" id="calcAop2" value="{{ include.aop2 | default: 0.50 }}" step="0.01">
     </div>
-    <div style="flex: 1; min-width: 120px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 3px; font-size: 11px; color: #ef4444;">Fond 3 ÅOP (%)</label>
-      <input type="number" id="calcAop3" value="{{ include.aop3 | default: 1.60 }}" step="0.01" style="width: 100% !important; padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px;">
+    <div class="if-omk-box-5">
+      <label class="if-omk-label-4">Fond 3 ÅOP (%)</label>
+      <input class="if-omk-ctrl-2" type="number" id="calcAop3" value="{{ include.aop3 | default: 1.60 }}" step="0.01">
     </div>
   </div>
 
   <!-- Dynamic Table (Compact & Full-Width Forced) -->
-  <div style="overflow-x: auto; margin-bottom: 16px; width: 100% !important;">
-    <table style="width: 100% !important; display: table !important; border-collapse: collapse; text-align: left; font-size: 13px; min-width: 100% !important;">
+  <div class="if-omk-box-6">
+    <table class="if-omk-table-1">
       <thead>
-        <tr style="background-color: #e2e8f0; border-bottom: 2px solid #cbd5e1;">
-          <th style="padding: 6px 8px; font-weight: 600;">Scenarie</th>
-          <th style="padding: 6px 8px; font-weight: 600; text-align: right;">Årlig ÅOP</th>
-          <th style="padding: 6px 8px; font-weight: 600; text-align: right;">Nettoafkast</th>
-          <th style="padding: 6px 8px; font-weight: 600; text-align: right;">Slutværdi</th>
-          <th style="padding: 6px 8px; font-weight: 600; text-align: right;">Tabt til gebyrer</th>
+        <tr class="if-omk-tr-1">
+          <th class="if-omk-th-1">Scenarie</th>
+          <th class="if-omk-th-2">Årlig ÅOP</th>
+          <th class="if-omk-th-2">Nettoafkast</th>
+          <th class="if-omk-th-2">Slutværdi</th>
+          <th class="if-omk-th-2">Tabt til gebyrer</th>
         </tr>
       </thead>
       <tbody id="calcTableBody">
@@ -52,7 +52,7 @@
   </div>
 
   <!-- Dynamic Graph Canvas (Double height: 400px) -->
-  <div style="position: relative; height: 400px; width:100% !important;">
+  <div class="if-omk-box-7">
     <canvas id="growthChart"></canvas>
   </div>
 </div>
@@ -118,7 +118,7 @@
       const netReturnPct = (marketReturn - aopObj.val) * 100;
 
       const row = document.createElement('tr');
-      row.style.borderBottom = '1px solid #e2e8f0';
+      row.style.borderBottom = '1px solid var(--mc-border)';
       if (aopObj.val === 0) {
         row.style.color = '#64748b';
         row.style.fontStyle = 'italic';

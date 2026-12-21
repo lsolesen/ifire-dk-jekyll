@@ -1,168 +1,15 @@
 <!-- Hent Chart.js fra et sikkert CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-  .bfcal-clean-input::-webkit-outer-spin-button,
-  .bfcal-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .bfcal-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .bfcal-full-wrapper {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px 0; 
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  .bfcal-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-
-  .bfcal-input-group-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .bfcal-group-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #2563eb;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 3px;
-    margin-bottom: 2px;
-  }
-
-  .bfcal-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .bfcal-field label {
-    font-weight: 700;
-    margin-bottom: 2px;
-    font-size: 11px;
-    color: #475569;
-  }
-
-  .bfcal-input-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .bfcal-input-box input {
-    width: 100% !important;
-    padding: 4px 32px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 30px;
-  }
-
-  .bfcal-input-box span {
-    position: absolute;
-    right: 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  .bfcal-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .bfcal-stat-tile {
-    border-radius: 6px;
-    padding: 8px 12px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .bfcal-stat-title {
-    font-size: 9px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    letter-spacing: 0.02em;
-  }
-
-  .bfcal-stat-value {
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .bfcal-chart-panel {
-    min-height: 280px;
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 12px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 12px;
-  }
-
-  .bfcal-info-box {
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #1e40af;
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
-  }
-
-  @media (max-width: 768px) {
-    .bfcal-stats-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 820px) {
-    .bfcal-inputs-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-</style>
-
 <div markdown="0" class="bfcal-full-wrapper">
   
   <!-- Overskrift -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-    <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">Barista FIRE Scenarie-Model</h3>
-    <span style="font-size: 10px; color: #2563eb; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Dobbelt Forbrug</span>
+  <div class="if-bf-box-1">
+    <h3 class="if-bf-heading-1">Barista FIRE Scenarie-Model</h3>
+    <span class="if-bf-txt-1">Dobbelt Forbrug</span>
   </div>
 
   <!-- DEFINITIONSBOKS -->
-  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; color: #475569; line-height: 1.45;">
+  <div class="if-bf-box-2">
     ☕️ <strong>Hvad betyder Barista FIRE med scenarier?</strong> Det betyder, at du skifter til et deltidsscenarie tidligt i livet [source: 1]. Din udbetalte deltidsindtækt tager brodden af dine faste udgifter, mens din investerede formue dækker det resterende underskud og vokser videre i baggrunden, indtil du opnår 100% økonomisk frihed (Fuld FIRE) – enten til dit Basis- eller dit Drømmebudget [source: 1].
   </div>
 
@@ -234,30 +81,30 @@
   <div class="bfcal-stats-grid">
     
     <!-- RÆKKE 1: BASIS SCENARIET (Grøn) -->
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #22c55e; background-color: #f0fdf4;">
-      <span class="bfcal-stat-title" style="color: #166534;">Fuld FIRE mål (Basis)</span>
+    <div class="bfcal-stat-tile if-bf-box-3">
+      <span class="bfcal-stat-title if-bf-txt-2">Fuld FIRE mål (Basis)</span>
       <span class="js-bf-stat-target-min bfcal-stat-value">0 kr.</span>
     </div>
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #16a34a; background-color: #f0fdf4;">
-      <span class="bfcal-stat-title" style="color: #166534;">Formue v. overgang (alder <span class="js-bf-txt-age-1">0</span>)</span>
+    <div class="bfcal-stat-tile if-bf-box-4">
+      <span class="bfcal-stat-title if-bf-txt-2">Formue v. overgang (alder <span class="js-bf-txt-age-1">0</span>)</span>
       <span class="js-bf-stat-nw-transition bfcal-stat-value">0 kr.</span>
     </div>
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #15803d; background-color: #f0fdf4;">
-      <span class="bfcal-stat-title" style="color: #166534;">Fuld FIRE alder (Basis)</span>
+    <div class="bfcal-stat-tile if-bf-box-5">
+      <span class="bfcal-stat-title if-bf-txt-2">Fuld FIRE alder (Basis)</span>
       <span class="js-bf-stat-age-min bfcal-stat-value">Regner...</span>
     </div>
 
     <!-- RÆKKE 2: DRØMME SCENARIET (Blå) -->
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #3b82f6; background-color: #f0f9ff;">
-      <span class="bfcal-stat-title" style="color: #1e40af;">Fuld FIRE mål (Drøm)</span>
+    <div class="bfcal-stat-tile if-bf-box-6">
+      <span class="bfcal-stat-title if-bf-txt-3">Fuld FIRE mål (Drøm)</span>
       <span class="js-bf-stat-target-max bfcal-stat-value">0 kr.</span>
     </div>
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #2563eb; background-color: #f0f9ff;">
-      <span class="bfcal-stat-title" style="color: #1e40af;">Aktuel Opsparing Nu</span>
+    <div class="bfcal-stat-tile if-bf-box-7">
+      <span class="bfcal-stat-title if-bf-txt-3">Aktuel Opsparing Nu</span>
       <span class="js-bf-stat-savings-vis bfcal-stat-value">0 kr.</span>
     </div>
-    <div class="bfcal-stat-tile" style="border-left: 3px solid #1e40af; background-color: #f0f9ff;">
-      <span class="bfcal-stat-title" style="color: #1e40af;">Fuld FIRE alder (Drøm)</span>
+    <div class="bfcal-stat-tile if-bf-box-8">
+      <span class="bfcal-stat-title if-bf-txt-3">Fuld FIRE alder (Drøm)</span>
       <span class="js-bf-stat-age-max bfcal-stat-value">Regner...</span>
     </div>
 
@@ -265,7 +112,7 @@
 
   <!-- LIVE GRAF PANEL -->
   <div class="bfcal-chart-panel">
-    <canvas class="js-bf-canvas" style="width:100%; height:100%; max-height:300px;"></canvas>
+    <canvas class="js-bf-canvas if-bf-canvas-1"></canvas>
   </div>
   
   <!-- DYNAMISK KONKLUSIONSKORT -->
@@ -462,7 +309,7 @@
             }
           },
           scales: {
-            y: { ticks: { font: { size: 9 }, callback: function(value) { return value / 1000000 + ' mio.'; } }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { size: 9 }, callback: function(value) { return value / 1000000 + ' mio.'; } }, grid: { color: 'var(--mc-surface-muted)' } },
             x: { ticks: { font: { size: 9 } }, grid: { display: false } }
           }
         }

@@ -1,169 +1,15 @@
 <!-- Hent Chart.js fra et sikkert CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-  .aocal-clean-input::-webkit-outer-spin-button,
-  .aocal-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .aocal-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .aocal-full-wrapper {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px 0; 
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  .aocal-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-
-  .aocal-input-group-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .aocal-group-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #6366f1; /* Indigo-lilla tema til alternativomkostninger */
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 3px;
-    margin-bottom: 2px;
-  }
-
-  .aocal-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .aocal-field label {
-    font-weight: 700;
-    margin-bottom: 2px;
-    font-size: 11px;
-    color: #475569;
-  }
-
-  .aocal-input-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .aocal-input-box input {
-    width: 100% !important;
-    padding: 4px 32px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 30px;
-  }
-
-  .aocal-input-box span {
-    position: absolute;
-    right: 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  /* Dashboard Matrix Grid */
-  .aocal-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .aocal-stat-tile {
-    border-radius: 6px;
-    padding: 8px 12px;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .aocal-stat-title {
-    font-size: 9px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    letter-spacing: 0.02em;
-  }
-
-  .aocal-stat-value {
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .aocal-chart-panel {
-    min-height: 280px;
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 12px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 12px;
-  }
-
-  .aocal-info-box {
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #312e81;
-    background-color: #e0e7ff;
-    border: 1px solid #c7d2fe;
-  }
-
-  @media (max-width: 768px) {
-    .aocal-stats-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 820px) {
-    .aocal-inputs-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-</style>
-
 <div markdown="0" class="aocal-full-wrapper">
   
   <!-- Overskrift -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-    <h3 style="margin: 0; font-size: 14px; font-weight: 800; color: #0f172a;">Beregner til Alternativomkostninger</h3>
-    <span style="font-size: 10px; color: #6366f1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Hvad koster købet i virkeligheden?</span>
+  <div class="if-ao-box-1">
+    <h3 class="if-ao-heading-1">Beregner til Alternativomkostninger</h3>
+    <span class="if-ao-txt-1">Hvad koster købet i virkeligheden?</span>
   </div>
 
   <!-- DEFINITIONSBOKS -->
-  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; color: #475569; line-height: 1.45;">
+  <div class="if-ao-box-2">
     💸 <strong>Hvad er en alternativomkostning?</strong> Det er værdien af det, du *mister*, når du vælger én ting frem for en anden. Hver gang du bruger 1.000 kr. på forbrug (f.eks. et par sko eller en tech-gadget), fravælger du samtidig at lade de samme penge yngle på aktiemarkedet. Modellen her regner i **reelle tal** (inflationskorrigeret).
   </div>
 
@@ -209,23 +55,23 @@
 
   <!-- INSTRUMENTBRÆT: DET GENEREDE 1x3 DASHBOARD GRID -->
   <div class="aocal-stats-grid">
-    <div class="aocal-stat-tile" style="border-left: 3px solid #94a3b8; background-color: #f8fafc;">
+    <div class="aocal-stat-tile if-ao-box-3">
       <span class="aocal-stat-title">Værdi i banken (Reel)</span>
       <span class="js-ao-stat-bank aocal-stat-value">0 kr.</span>
     </div>
-    <div class="aocal-stat-tile" style="border-left: 3px solid #22c55e; background-color: #f0fdf4;">
-      <span class="aocal-stat-title" style="color: #166534;">Værdi som investeret (Reel)</span>
+    <div class="aocal-stat-tile if-ao-box-4">
+      <span class="aocal-stat-title if-ao-txt-2">Værdi som investeret (Reel)</span>
       <span class="js-ao-stat-invest aocal-stat-value">0 kr.</span>
     </div>
-    <div class="aocal-stat-tile" style="border-left: 3px solid #ef4444; background-color: #fef2f2;">
-      <span class="aocal-stat-title" style="color: #991b1b;">Reel Alternativomkostning</span>
-      <span class="js-ao-stat-cost aocal-stat-value" style="color: #b91c1c;">0 kr.</span>
+    <div class="aocal-stat-tile if-ao-box-5">
+      <span class="aocal-stat-title if-ao-txt-3">Reel Alternativomkostning</span>
+      <span class="js-ao-stat-cost aocal-stat-value if-ao-txt-3">0 kr.</span>
     </div>
   </div>
 
   <!-- LIVE GRAF PANEL -->
   <div class="aocal-chart-panel">
-    <canvas class="js-ao-canvas" style="width:100%; height:100%; max-height:280px;"></canvas>
+    <canvas class="js-ao-canvas if-ao-canvas-1"></canvas>
   </div>
   
   <!-- DYNAMISK KONKLUSIONSKORT -->
@@ -338,7 +184,7 @@
             }
           },
           scales: {
-            y: { ticks: { font: { size: 9 }, callback: function(value) { return formatDkr(value); } }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { size: 9 }, callback: function(value) { return formatDkr(value); } }, grid: { color: 'var(--mc-surface-muted)' } },
             x: { ticks: { font: { size: 9 } }, grid: { display: false } }
           }
         }

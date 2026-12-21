@@ -1,73 +1,50 @@
 <!-- Styling til at fjerne standard input-pile og styre responsivt layout -->
-<style>
-  .mmm-input-clean::-webkit-outer-spin-button,
-  .mmm-input-clean::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .mmm-input-clean[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .mmm-input-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-
-  @media (max-width: 768px) {
-    .mmm-input-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-</style>
-
 <!-- Mr. Money Mustache Avanceret Beregner Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 24px auto; max-width: 750px; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+<div class="if-mmm-box-1">
   
   <!-- Header -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">
-    <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;">Opsparingsratens betydning (MMM-matematik)</h3>
-    <span style="font-size: 11px; color: #94a3b8; font-weight: 500;">Mr. Money Mustache</span>
+  <div class="if-mmm-box-2">
+    <h3 class="if-mmm-heading-1">Opsparingsratens betydning (MMM-matematik)</h3>
+    <span class="if-mmm-txt-1">Mr. Money Mustache</span>
   </div>
 
   <!-- Input felter -->
-  <div style="background-color: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+  <div class="if-mmm-box-3">
     <div class="mmm-input-grid">
       
       <!-- Input 1: Opsparingsrate -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 9px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Opsparingsrate</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="mmmSavingsRate" value="{{ include.rate | default: 50 }}" min="1" max="99" step="1" class="mmm-input-clean" style="width: 100% !important; padding: 6px 22px 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; background: #fff; outline: none; height: 32px;">
-          <span style="position: absolute; right: 8px; font-size: 11px; font-weight: 700; color: #64748b; pointer-events: none;">%</span>
+        <label class="if-mmm-label-1">Opsparingsrate</label>
+        <div class="if-mmm-box-4">
+          <input type="number" id="mmmSavingsRate" value="{{ include.rate | default: 50 }}" min="1" max="99" step="1" class="mmm-input-clean if-mmm-ctrl-1">
+          <span class="if-mmm-txt-2">%</span>
         </div>
       </div>
 
       <!-- Input 2: Allerede opsparet % af mål -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 9px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Allerede opsparet</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="mmmSavedPct" value="{{ include.saved_pct | default: 0 }}" min="0" max="100" step="5" class="mmm-input-clean" style="width: 100% !important; padding: 6px 22px 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; background: #fff; outline: none; height: 32px;">
-          <span style="position: absolute; right: 8px; font-size: 11px; font-weight: 700; color: #64748b; pointer-events: none;">%</span>
+        <label class="if-mmm-label-1">Allerede opsparet</label>
+        <div class="if-mmm-box-4">
+          <input type="number" id="mmmSavedPct" value="{{ include.saved_pct | default: 0 }}" min="0" max="100" step="5" class="mmm-input-clean if-mmm-ctrl-1">
+          <span class="if-mmm-txt-2">%</span>
         </div>
       </div>
 
       <!-- Input 3: Realafkast -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 9px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Realafkast</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="mmmReturn" value="{{ include.return | default: 5.0 }}" step="0.1" class="mmm-input-clean" style="width: 100% !important; padding: 6px 22px 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; text-align: center; background: #fff; outline: none; height: 32px;">
-          <span style="position: absolute; right: 8px; font-size: 11px; font-weight: 700; color: #64748b; pointer-events: none;">%</span>
+        <label class="if-mmm-label-1">Realafkast</label>
+        <div class="if-mmm-box-4">
+          <input type="number" id="mmmReturn" value="{{ include.return | default: 5.0 }}" step="0.1" class="mmm-input-clean if-mmm-ctrl-2">
+          <span class="if-mmm-txt-2">%</span>
         </div>
       </div>
 
       <!-- Input 4: SWR -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 9px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Udbetaling (SWR)</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="mmmSWR" value="{{ include.swr | default: 4.0 }}" step="0.1" class="mmm-input-clean" style="width: 100% !important; padding: 6px 22px 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; text-align: center; background: #fff; outline: none; height: 32px;">
-          <span style="position: absolute; right: 8px; font-size: 11px; font-weight: 700; color: #64748b; pointer-events: none;">%</span>
+        <label class="if-mmm-label-1">Udbetaling (SWR)</label>
+        <div class="if-mmm-box-4">
+          <input type="number" id="mmmSWR" value="{{ include.swr | default: 4.0 }}" step="0.1" class="mmm-input-clean if-mmm-ctrl-2">
+          <span class="if-mmm-txt-2">%</span>
         </div>
       </div>
 
@@ -75,13 +52,13 @@
   </div>
 
   <!-- Resultatkort -->
-  <div style="background-color: #fffdec; border: 1px solid #fef08a; border-radius: 8px; padding: 12px; margin-bottom: 14px; text-align: center;">
-    <div style="font-size: 10px; font-weight: 700; color: #854d0e; text-transform: uppercase; letter-spacing: 0.05em;">Tid til økonomisk uafhængighed</div>
-    <div id="mmmResultYears" style="font-size: 26px; font-weight: 900; color: #ea580c; letter-spacing: -0.02em; margin-top: 2px;">-</div>
+  <div class="if-mmm-box-5">
+    <div class="if-mmm-box-6">Tid til økonomisk uafhængighed</div>
+    <div class="if-mmm-box-7" id="mmmResultYears">-</div>
   </div>
 
   <!-- Kurvegraf -->
-  <div style="position: relative; height: 300px; width: 100% !important;">
+  <div class="if-mmm-box-8">
     <canvas id="mmmCurveChart"></canvas>
   </div>
 

@@ -21,57 +21,7 @@
 {% assign maint = include.maintenance | default: 9000 %}
 {% assign fuel = include.fuel_cost | default: 14000 %}
 {% assign other = include.other_costs | default: 3000 %}
-
-<style>
-  #{{ calc_id }}-container .tcoclean-input::-webkit-outer-spin-button,
-  #{{ calc_id }}-container .tcoclean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-  #{{ calc_id }}-container .tcoclean-input[type=number] { -moz-appearance: textfield; }
-
-  #{{ calc_id }}-container {
-    background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
-    padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b;
-    margin: 24px 0; width: 100%; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  }
-  #{{ calc_id }}-container .tco-header { margin-bottom: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
-  #{{ calc_id }}-container .tco-header h3 { margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
-  #{{ calc_id }}-container .tco-header p { margin: 0; font-size: 12px; color: #64748b; }
-
-  #{{ calc_id }}-container .tco-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
-    background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px;
-  }
-  #{{ calc_id }}-container .tco-field-group { display: flex; flex-direction: column; }
-  #{{ calc_id }}-container .tco-field-group label { font-weight: 800; margin-bottom: 6px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em; }
-
-  #{{ calc_id }}-container .tco-field-box { position: relative; display: flex; align-items: center; }
-  #{{ calc_id }}-container .tco-field-box input {
-    width: 100% !important; padding: 4px 38px 4px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
-    box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; height: 36px; background: #fff; outline: none;
-  }
-  #{{ calc_id }}-container .tco-field-box input:focus { border-color: #2563eb; }
-  #{{ calc_id }}-container .tco-field-box span { position: absolute; right: 10px; font-size: 10px; font-weight: 700; color: #94a3b8; pointer-events: none; }
-
-  #{{ calc_id }}-container .tco-results-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; background-color: #ffffff; margin-bottom: 16px; }
-  #{{ calc_id }}-container .tco-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
-  #{{ calc_id }}-container .tco-kpi-box { background: #f1f5f9; border-radius: 8px; padding: 12px; border: 1px solid #cbd5e1; text-align: center; }
-  #{{ calc_id }}-container .tco-kpi-label { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-  #{{ calc_id }}-container .tco-kpi-val { font-size: 22px; font-weight: 800; color: #2563eb; line-height: 1.1; }
-
-  #{{ calc_id }}-container .tco-sub-details { border-top: 1px dashed #e2e8f0; padding-top: 10px; font-size: 11.5px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-  #{{ calc_id }}-container .tco-advice-card { background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
-  #{{ calc_id }}-container .tco-advice-title { font-size: 10px; font-weight: 800; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-  #{{ calc_id }}-container .tco-advice-text { font-size: 11.5px !important; color: #166534 !important; line-height: 1.5 !important; margin: 0 !important; }
-
-  @media (max-width: 600px) {
-    #{{ calc_id }}-container .tco-grid { grid-template-columns: 1fr; }
-    #{{ calc_id }}-container .tco-kpi-grid { grid-template-columns: 1fr; }
-  }
-</style>
-
-<div markdown="0" id="{{ calc_id }}-container">
+class="if-auto-calc if-auto-calc--tco"<div markdown="0" id="{{ calc_id }}-container">
   <div class="tco-header">
     <h3>{{ calc_title }}</h3>
     <p>{{ calc_sub }}</p>
@@ -131,7 +81,7 @@
     <div class="tco-kpi-grid">
       <div class="tco-kpi-box">
         <div class="tco-kpi-label">Samlet kilometerpris</div>
-        <div class="tco-kpi-val" id="{{ calc_id }}_res_km_price" style="color:#d9534f;">-</div>
+        <div class="tco-kpi-val if-tco-box-1" id="{{ calc_id }}_res_km_price">-</div>
       </div>
       <div class="tco-kpi-box">
         <div class="tco-kpi-label">Månedlig totaludgift</div>

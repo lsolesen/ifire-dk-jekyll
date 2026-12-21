@@ -1,76 +1,41 @@
 <!-- Styling til at fjerne standard input-pile og styre responsivt layout -->
-<style>
-  .inf-input-clean::-webkit-outer-spin-button,
-  .inf-input-clean::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .inf-input-clean[type=number] {
-    -moz-appearance: textfield;
-  }
-  
-  /* Responsivt grid til input-feltet */
-  .inf-input-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 12px;
-  }
-
-  /* Responsivt grid til dashboard-kortene */
-  .inf-cards-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  /* Mobil-tilpasninger (Breakpoints) */
-  @media (max-width: 680px) {
-    .inf-input-grid {
-      grid-template-columns: 1fr;
-    }
-    .inf-cards-grid-3 {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
 <!-- Inflationsberegner Dashboard Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px auto; max-width: 750px; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.025);">
+<div class="if-inf-box-1">
   
   <!-- Header -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-    <h3 style="margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;">Inflationsberegner</h3>
-    <span style="font-size: 11px; color: #94a3b8; font-weight: 500; letter-spacing: 0.02em;">Udhuling af købekraft</span>
+  <div class="if-inf-box-2">
+    <h3 class="if-inf-heading-1">Inflationsberegner</h3>
+    <span class="if-inf-txt-1">Udhuling af købekraft</span>
   </div>
 
   <!-- Kompakt, lys grågrå inputramme -->
-  <div style="background-color: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+  <div class="if-inf-box-3">
     <div class="inf-input-grid">
       
       <!-- Input 1: Nuværende Opsparing -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 6px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Nuværende opsparing</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="infSavings" value="{{ include.opsparing | default: 10000 }}" step="1000" class="inf-input-clean" style="width: 100% !important; padding: 8px 30px 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff; outline: none; height: 38px;">
-          <span style="position: absolute; right: 10px; font-size: 12px; font-weight: 700; color: #64748b; pointer-events: none;">kr.</span>
+        <label class="if-inf-label-1">Nuværende opsparing</label>
+        <div class="if-inf-box-4">
+          <input type="number" id="infSavings" value="{{ include.opsparing | default: 10000 }}" step="1000" class="inf-input-clean if-inf-ctrl-1">
+          <span class="if-inf-txt-2">kr.</span>
         </div>
       </div>
       
       <!-- Input 2: Inflation % -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 6px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Inflation pr. år</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="infRate" value="{{ include.inflation | default: 2.0 }}" step="0.1" class="inf-input-clean" style="width: 100% !important; padding: 8px 24px 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #0f172a; text-align: center; background: #fff; outline: none; height: 38px;">
-          <span style="position: absolute; right: 10px; font-size: 12px; font-weight: 700; color: #64748b; pointer-events: none;">%</span>
+        <label class="if-inf-label-1">Inflation pr. år</label>
+        <div class="if-inf-box-4">
+          <input type="number" id="infRate" value="{{ include.inflation | default: 2.0 }}" step="0.1" class="inf-input-clean if-inf-ctrl-2">
+          <span class="if-inf-txt-2">%</span>
         </div>
       </div>
 
       <!-- Input 3: Tidshorisont -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 6px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Tidshorisont</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="infYears" value="{{ include.aar | default: 10 }}" step="1" class="inf-input-clean" style="width: 100% !important; padding: 8px 30px 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #0f172a; text-align: center; background: #fff; outline: none; height: 38px;">
-          <span style="position: absolute; right: 10px; font-size: 12px; font-weight: 700; color: #64748b; pointer-events: none;">år</span>
+        <label class="if-inf-label-1">Tidshorisont</label>
+        <div class="if-inf-box-4">
+          <input type="number" id="infYears" value="{{ include.aar | default: 10 }}" step="1" class="inf-input-clean if-inf-ctrl-3">
+          <span class="if-inf-txt-2">år</span>
         </div>
       </div>
 
@@ -78,30 +43,30 @@
   </div>
 
   <!-- Dashboard Cards (3 Columns) -->
-  <div class="inf-cards-grid-3" style="margin-bottom: 16px;">
+  <div class="inf-cards-grid-3 if-inf-box-5">
     
     <!-- Nominel værdi -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Nominelt beløb</div>
-      <div id="valNominal" style="font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 4px;">0 kr.</div>
+    <div class="if-inf-box-6">
+      <div class="if-inf-box-7">Nominelt beløb</div>
+      <div class="if-inf-box-8" id="valNominal">0 kr.</div>
     </div>
 
     <!-- Prisstigninger æder -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Tabt til inflation</div>
-      <div id="valEaten" style="font-size: 16px; font-weight: 800; color: #ef4444; margin-top: 4px;">0 kr.</div>
+    <div class="if-inf-box-6">
+      <div class="if-inf-box-7">Tabt til inflation</div>
+      <div class="if-inf-box-9" id="valEaten">0 kr.</div>
     </div>
 
     <!-- Opsparing ender på -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02); border-bottom: 3px solid #ea580c;">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Reel købekraft</div>
-      <div id="valFinal" style="font-size: 16px; font-weight: 800; color: #ea580c; margin-top: 4px;">0 kr.</div>
+    <div class="if-inf-box-10">
+      <div class="if-inf-box-7">Reel købekraft</div>
+      <div class="if-inf-box-11" id="valFinal">0 kr.</div>
     </div>
 
   </div>
 
   <!-- Live fremskrivningsgraf (Højde: 280px) -->
-  <div style="position: relative; height: 280px; width: 100% !important; margin-bottom: 0;">
+  <div class="if-inf-box-12">
     <canvas id="inflationChart"></canvas>
   </div>
 

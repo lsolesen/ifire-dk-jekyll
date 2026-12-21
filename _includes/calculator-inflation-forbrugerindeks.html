@@ -1,107 +1,71 @@
-
 <!-- Styling til at fjerne standard input-pile og styre responsivt layout -->
-<style>
-  .hinf-input-clean::-webkit-outer-spin-button,
-  .hinf-input-clean::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .hinf-input-clean[type=number] {
-    -moz-appearance: textfield;
-  }
-  
-  /* Responsivt grid til input-feltet */
-  .hinf-input-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 10px;
-  }
-
-  /* Responsivt grid til dashboard-kortene */
-  .hinf-cards-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  /* Mobil-tilpasninger (Breakpoints) */
-  @media (max-width: 650px) {
-    .hinf-input-grid {
-      grid-template-columns: 1fr;
-    }
-    .hinf-cards-grid-3 {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
 <!-- Historisk Inflationsberegner Dashboard Starts Here -->
-<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; margin: 30px auto; max-width: 780px; box-sizing: border-box; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.025);">
+<div class="if-hinf-box-1">
   
   <!-- Header -->
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-    <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;">Historisk Inflationsberegner (1900 - 2026)</h3>
-    <span style="font-size: 11px; color: #94a3b8; font-weight: 500;">Baseret på historisk prisindeks</span>
+  <div class="if-hinf-box-2">
+    <h3 class="if-hinf-heading-1">Historisk Inflationsberegner (1900 - 2026)</h3>
+    <span class="if-hinf-txt-1">Baseret på historisk prisindeks</span>
   </div>
 
   <!-- Kompakt, lys grågrå inputramme -->
-  <div style="background-color: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+  <div class="if-hinf-box-3">
     <div class="hinf-input-grid">
       
       <!-- Input 1: Beløb -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Beløb som skal omregnes</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="number" id="hinfAmount" value="{{ include.beloeb | default: 10000 }}" step="100" class="hinf-input-clean" style="width: 100% !important; padding: 6px 30px 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff; outline: none; height: 34px;">
-          <span style="position: absolute; right: 10px; font-size: 12px; font-weight: 700; color: #64748b; pointer-events: none;">kr.</span>
+        <label class="if-hinf-label-1">Beløb som skal omregnes</label>
+        <div class="if-hinf-box-4">
+          <input type="number" id="hinfAmount" value="{{ include.beloeb | default: 10000 }}" step="100" class="hinf-input-clean if-hinf-ctrl-1">
+          <span class="if-hinf-txt-2">kr.</span>
         </div>
       </div>
       
       <!-- Input 2: Fra år -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Fra år</label>
-        <select id="hinfYearFrom" style="width: 100% !important; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; background: #fff; cursor: pointer; outline: none; height: 34px;"></select>
+        <label class="if-hinf-label-1">Fra år</label>
+        <select class="if-hinf-ctrl-2" id="hinfYearFrom"></select>
       </div>
 
       <!-- Input 3: Til år -->
       <div>
-        <label style="display: block; font-weight: 700; margin-bottom: 4px; font-size: 10px; text-transform: uppercase; color: #475569; letter-spacing: 0.05em;">Til år</label>
-        <select id="hinfYearTo" style="width: 100% !important; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: #0f172a; background: #fff; cursor: pointer; outline: none; height: 34px;"></select>
+        <label class="if-hinf-label-1">Til år</label>
+        <select class="if-hinf-ctrl-2" id="hinfYearTo"></select>
       </div>
 
     </div>
   </div>
 
   <!-- Tekstbaseret konklusion -->
-  <div style="background-color: #fffdec; border: 1px solid #fef08a; border-radius: 8px; padding: 12px; margin-bottom: 16px; text-align: center; font-size: 14px; font-weight: 600; color: #0f172a;">
+  <div class="if-hinf-box-5">
     <span id="hinfTextStatement">-</span>
   </div>
 
   <!-- Dashboard Cards (3 Columns) -->
-  <div class="hinf-cards-grid-3" style="margin-bottom: 20px;">
+  <div class="hinf-cards-grid-3 if-hinf-box-6">
     
     <!-- Værdi i nyt år -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02); border-left: 4px solid #10b981;">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Omregnet værdi</div>
-      <div id="valHinfFinal" style="font-size: 18px; font-weight: 800; color: #047857; margin-top: 4px;">0 kr.</div>
+    <div class="if-hinf-box-7">
+      <div class="if-hinf-box-8">Omregnet værdi</div>
+      <div class="if-hinf-box-9" id="valHinfFinal">0 kr.</div>
     </div>
 
     <!-- Total inflation -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total inflation</div>
-      <div id="valHinfTotalPct" style="font-size: 18px; font-weight: 800; color: #ef4444; margin-top: 4px;">0%</div>
+    <div class="if-hinf-box-10">
+      <div class="if-hinf-box-8">Total inflation</div>
+      <div class="if-hinf-box-11" id="valHinfTotalPct">0%</div>
     </div>
 
     <!-- Gennemsnitlig årlig inflation -->
-    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-      <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Gns. årlig inflation</div>
-      <div id="valHinfAvgPct" style="font-size: 18px; font-weight: 800; color: #b45309; margin-top: 4px;">0%</div>
+    <div class="if-hinf-box-10">
+      <div class="if-hinf-box-8">Gns. årlig inflation</div>
+      <div class="if-hinf-box-12" id="valHinfAvgPct">0%</div>
     </div>
 
   </div>
 
   <!-- Live historisk priskurve (Højde: 280px) -->
-  <div style="position: relative; height: 280px; width: 100% !important;">
+  <div class="if-hinf-box-13">
     <canvas id="hinfChart"></canvas>
   </div>
 

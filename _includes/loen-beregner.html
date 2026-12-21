@@ -1,271 +1,4 @@
 <!-- CSS-styring til det fulde, responsive Full-Width Dashboard -->
-<style>
-  .dbcal-clean-input::-webkit-outer-spin-button,
-  .dbcal-clean-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .dbcal-clean-input[type=number] {
-    -moz-appearance: textfield;
-  }
-
-  .dbcal-full-container {
-    background-color: #ffffff; 
-    border: 1px solid #e2e8f0; 
-    border-radius: 12px; 
-    padding: 20px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    color: #1e293b; 
-    margin: 24px 0; 
-    width: 100%; 
-    max-width: 100%; 
-    box-sizing: border-box; 
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-
-  /* Lækker og strømlinet topbar */
-  .dbcal-header-box {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 16px;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 14px;
-    gap: 16px;
-  }
-
-  .dbcal-title-area {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .dbcal-big-icon {
-    font-size: 36px;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .dbcal-headline-text h3 {
-    margin: 0 0 4px 0;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0f172a;
-    letter-spacing: -0.02em;
-  }
-
-  .dbcal-headline-text p {
-    margin: 0;
-    font-size: 12px;
-    color: #64748b;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-
-  .dbcal-year-zone {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-    margin-top: 4px;
-  }
-
-  .dbcal-year-select {
-    padding: 4px 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #1e293b;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background-color: #f8fafc;
-    outline: none;
-    cursor: pointer;
-    height: 28px;
-    box-sizing: border-box;
-  }
-
-  /* CSS Tooltip system til hjælpetekst */
-  .dbcal-tooltip-wrapper {
-    position: relative;
-    display: inline-block;
-    cursor: help;
-  }
-
-  .dbcal-info-trigger {
-    font-weight: bold;
-    color: #3b82f6;
-    background: #eff6ff;
-    padding: 0px 5px;
-    border-radius: 4px;
-    font-size: 11px;
-    margin-left: 2px;
-    display: inline-block;
-    transition: background 0.2s;
-  }
-
-  .dbcal-info-trigger:hover {
-    background: #dbeafe;
-  }
-
-  .dbcal-tooltip-box {
-    position: absolute;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #1e293b;
-    color: #ffffff;
-    text-transform: none;
-    font-weight: 500;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 11px;
-    line-height: 1.4;
-    width: 220px;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    z-index: 99;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s, visibility 0.2s;
-    pointer-events: none;
-  }
-
-  .dbcal-tooltip-box::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    margin-left: -5px;
-    border-width: 5px;
-    border-style: solid;
-    border-color: #1e293b transparent transparent transparent;
-  }
-
-  .dbcal-tooltip-wrapper:hover .dbcal-tooltip-box {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .dbcal-input-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-    background: #f8fafc;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
-  }
-
-  .dbcal-field-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .dbcal-field-group label {
-    font-weight: 700;
-    margin-bottom: 4px;
-    font-size: 10px;
-    text-transform: uppercase;
-    color: #475569;
-    letter-spacing: 0.04em;
-  }
-
-  .dbcal-field-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .dbcal-field-box input {
-    width: 100% !important;
-    padding: 4px 50px 4px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    box-sizing: border-box;
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #fff;
-    outline: none;
-    height: 34px;
-  }
-
-  .dbcal-field-box span {
-    position: absolute;
-    right: 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    pointer-events: none;
-  }
-
-  .dbcal-row-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .dbcal-tile {
-    background-color: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 10px 12px;
-  }
-
-  .dbcal-tile-title {
-    font-size: 10px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-    letter-spacing: 0.02em;
-  }
-
-  .dbcal-tile-value {
-    font-size: 16px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-
-  .dbcal-tile-sub {
-    font-size: 9px;
-    color: #64748b;
-    margin-top: 2px;
-  }
-
-  /* Specifik styling til de store fliser med ikon */
-  .dbcal-tile-large {
-    padding: 14px;
-    position: relative; 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-
-  .dbcal-top-right-icon {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    font-size: 32px;
-    line-height: 1;
-    user-select: none;
-  }
-
-  @media (max-width: 680px) {
-    .dbcal-row-grid-3 { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 550px) {
-    .dbcal-header-box { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .dbcal-year-zone { margin-top: 0; }
-  }
-  @media (max-width: 440px) {
-    .dbcal-input-row { grid-template-columns: 1fr; }
-    .dbcal-row-grid-3 { grid-template-columns: 1fr; }
-  }
-</style>
-
 <div markdown="0" class="dbcal-full-container">
   
   <!-- TOPBAR -->
@@ -278,7 +11,7 @@
       </div>
     </div>
     <div class="dbcal-year-zone">
-      <label style="font-size: 11px; font-weight: 700; color: #475569;">Skatteår:</label>
+      <label class="if-dbcal-label-1">Skatteår:</label>
       <select class="dbcal-year-select js-dbcal-year">
         <option value="2026" {% if include.aar == '2026' or include.aar == nil %}selected{% endif %}>2026</option>
         <option value="2025" {% if include.aar == '2025' %}selected{% endif %}>2025</option>
@@ -316,7 +49,7 @@
   
   <!-- Række 1 -->
   <div class="dbcal-row-grid-3">
-    <div class="dbcal-tile" style="border-left: 3px solid #3b82f6;">
+    <div class="dbcal-tile if-dbcal-box-1">
       <div class="dbcal-tile-title">Årsløn Brutto</div>
       <div class="js-dbcal-val-aar dbcal-tile-value">0 kr.</div>
       <div class="dbcal-tile-sub">Samlet indkomst per år</div>
@@ -344,7 +77,7 @@
       <div class="dbcal-tile-title">
         Arbejdsfradrag 
         <div class="dbcal-tooltip-wrapper">
-          <span class="dbcal-info-trigger" style="font-size:9px; padding:0 3px;">i</span>
+          <span class="dbcal-info-trigger if-dbcal-txt-1">i</span>
           <div class="dbcal-tooltip-box">
             Inkluderer både det generelle beskæftigelsesfradrag og jobfradrag baseret på de nyeste satser.
           </div>
@@ -362,23 +95,23 @@
 
   <!-- Række 3 (Store ikoner) -->
   <div class="dbcal-row-grid-3">
-    <div class="dbcal-tile dbcal-tile-large" style="background-color: #f8fafc;">
+    <div class="dbcal-tile dbcal-tile-large if-dbcal-box-2">
       <div class="dbcal-top-right-icon">📊</div>
-      <div class="dbcal-tile-title" style="padding-right: 38px;">Skat i alt</div>
+      <div class="dbcal-tile-title if-dbcal-box-3">Skat i alt</div>
       <div class="js-dbcal-val-skat-alt dbcal-tile-value">0 kr.</div>
       <div class="dbcal-tile-sub">AM-bidrag + A-skat pr. md</div>
     </div>
-    <div class="dbcal-tile dbcal-tile-large" style="background-color: #fff7ed; border-color: #ffedd5;">
+    <div class="dbcal-tile dbcal-tile-large if-dbcal-box-4">
       <div class="dbcal-top-right-icon">📉</div>
-      <div class="dbcal-tile-title" style="color: #c2410c; padding-right: 38px;">Reel skatteprocent</div>
-      <div class="js-dbcal-val-effekt" style="font-size: 20px; font-weight: 900; color: #b45309; line-height: 1.1; margin-top: 2px;">0%</div>
-      <div class="dbcal-tile-sub" style="color: #9a3412;">Din effektive skat</div>
+      <div class="dbcal-tile-title if-dbcal-box-5">Reel skatteprocent</div>
+      <div class="js-dbcal-val-effekt if-dbcal-box-6">0%</div>
+      <div class="dbcal-tile-sub if-dbcal-box-7">Din effektive skat</div>
     </div>
-    <div class="dbcal-tile dbcal-tile-large" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+    <div class="dbcal-tile dbcal-tile-large if-dbcal-box-8">
       <div class="dbcal-top-right-icon">💰</div>
-      <div class="dbcal-tile-title" style="color: #166534; padding-right: 38px;">Udbetalt nettoløn</div>
-      <div class="js-dbcal-val-udbetalt" style="font-size: 20px; font-weight: 900; color: #15803d; line-height: 1.1; margin-top: 2px;">0 kr.</div>
-      <div class="dbcal-tile-sub" style="color: #166534;">Sættes ind på NemKonto / md</div>
+      <div class="dbcal-tile-title if-dbcal-box-9">Udbetalt nettoløn</div>
+      <div class="js-dbcal-val-udbetalt if-dbcal-box-10">0 kr.</div>
+      <div class="dbcal-tile-sub if-dbcal-box-11">Sættes ind på NemKonto / md</div>
     </div>
   </div>
 

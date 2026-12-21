@@ -6,6 +6,7 @@ search: false
 
 @use "minimal-craft";
 @use "signup";
+@use "widgets";
 
 [rel~="sponsored"]::after {
   content: "*";
