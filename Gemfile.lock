@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/lsolesen/minimal-craft.git
-  revision: e72584254fd29224a5c3f9d06041f6be5ebfac42
+  revision: 55dc920bc31fa3bcb1806c27ff049586e3f3add1
   branch: main
   specs:
-    minimal-craft (1.0.7)
+    minimal-craft (1.0.8)
       jekyll (>= 4.2, < 5.0)
       jekyll-feed (~> 0.17)
       jekyll-include-cache (~> 0.2)
@@ -140,7 +140,7 @@ GEM
     rb-fsevent (0.11.2)
     rb-inotify (0.11.1)
       ffi (~> 1.0)
-    rexml (3.5.0)
+    rexml (3.5.1)
     rouge (4.7.0)
     safe_yaml (1.0.5)
     sass-embedded (1.109.0)

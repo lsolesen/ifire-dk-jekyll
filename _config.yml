@@ -1,91 +1,63 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
+# iFire.dk — Jekyll Configuration (Minimal Craft)
+# Bemærk: filen genindlæses ikke automatisk under `jekyll build --watch` / `npm start`.
 
 theme: minimal-craft
-minimal_mistakes_skin:   "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum" "sunrise"
+theme_skin: "default"
 
-ads: true
+ads: "adsense"
 
-# Jekyll specific
-future: true
+# Jekyll-specifikt
+future: false
+timezone: Europe/Copenhagen
 
 # Site Settings
-locale                   : "da"
-title                    : "iFire"
-title_separator          : false # "-"
-subtitle                 : "Min vej til økonomisk frihed."
-name                     : "iFire - Min vej til økonomisk frihed."
-description              : "Jeg dokumenterer min rejse mod økonomisk frihed gennem højere indkomst, opsparing, investering og langsigtede økonomiske valg."
-logo                     : "/assets/images/logo-40x40.png"
-url                      : "https://www.ifire.dk" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-email                    : "info@ifire.dk"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "lsolesen/ifire-dk-jekyll" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
-teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
-breadcrumbs              : true # true, false (default)
-words_per_minute         : 200
-comments:
-  provider               : false # "disqus" # "staticman_v2" # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
-  disqus:
-    shortname            : "ifire"
-staticman:
-  branch                 : "master"
-atom_feed:
-  path                   : # blank (default) uses feed.xml
+locale: "da"
+title: "iFire"
+title_separator: false
+subtitle: "Min vej til økonomisk frihed."
+name: "iFire - Min vej til økonomisk frihed."
+description: "Jeg dokumenterer min rejse mod økonomisk frihed gennem højere indkomst, opsparing, investering og langsigtede økonomiske valg."
+logo: "/assets/images/logo-40x40.png"
+url: "https://www.ifire.dk"
+email: "info@ifire.dk"
+baseurl: ""
+repository: "lsolesen/ifire-dk-jekyll"
+teaser:
+og_image: "/android-chrome-512x512.png"
+breadcrumbs: true
+words_per_minute: 200
+date_format: "%-d. %b, %Y"
 
+comments:
+  provider: false
+
+atom_feed:
+  path:
+
+# Nyhedsbrev (Mailchimp)
 signup:
   enabled: true
-  provider: mailchimp # false
+  provider: mailchimp
   url: https://motionsplan.us2.list-manage.com/subscribe/post?u=c17bb696b7624b69cbd0acaff&amp;id=90126d39b0&amp;f_id=004c40e0f0
   recaptcha: b_c17bb696b7624b69cbd0acaff_90126d39b0
-
-after_footer_scripts:
-  - https://www.google.com/jsapi
-  - https://ajax.aspnetcdn.com/ajax/jquery.validate/1.8.1/jquery.validate.min.js
-  - /assets/js/shared.js
-  - https://www.google.com/uds/?file=visualization&v=1&packages=corechart
-  - https://www.google.com/uds/api/visualization/1.0/36558b280aac4fa99ed8215e60015cff/format+da,default+da,ui+da,corechart+da.I.js
-
 
 # Support
 bitcoin_address: "1BHeMpS8FUCZ6Pc39pk8Mim8jEiFdw6vz7"
 
+# SEO Verification
+google_site_verification: XrBJvDdRdqOQQEbceemaTB2Ufx4g2Ir0wTN9dKIjc9M
+yandex_site_verification: c0764e752537e3bf
 
-# reCaptchac
-# Register your domain at https://www.google.com/recaptcha/ and choose reCAPTCHA V2
-# reCaptcha:
-#  enabled: true
-#  siteKey: "6LdCtVoUAAAAADcxG1WekIUuEuJy3YPoQ8DtbzK8"
-#  # Encrypt reCaptcha secret key using Staticman /encrypt endpoint
-#  # For more information, https://staticman.net/docs/encryption
-#  secret: "B6TmweBhBmEXsUUZKFEXOuFbAOHGBluvOCpsyTzAR+jjB5IkDNXzQo2NmMt8alWLWHh1HentKbOWAOx7HCl7AH3qgSeGWIvaTV99lKC8IakuyWGd2ZJR+eGxqN5RbmiNA1e4NXT4Z3DEMzq89iM/1VFkjSOY+LqAtWkdpJQTIGQ="
-
-
-# SEO Related
-google_site_verification : XrBJvDdRdqOQQEbceemaTB2Ufx4g2Ir0wTN9dKIjc9M
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification : c0764e752537e3bf
-
-
-# Social Sharing
+# Social Sharing & Schema.org
 twitter:
-  username               : "lsolesen"
+  username: "lsolesen"
 facebook:
-  username               : "lsolesen"
-  app_id                 :
-  publisher              :
-og_image                 : # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
+  username: "lsolesen"
+
 social:
-  type                   : "Organization" # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  type: "Organization"
+  name:
+  links:
     - "https://www.facebook.com/ifiredk"
     - "https://www.pinterest.dk/ifiredk/"
 
@@ -110,18 +82,13 @@ footer:
       icon: "fas fa-fw fa-mug-hot"
       url: "https://www.buymeacoffee.com/lsolesen"
 
-
-# Site search
+# Site Search (Pagefind)
 search: true
-search_provider: "pagefind"
+search_provider: pagefind
 
-
-# Analytics
+# Analytics (styres via GTM i _includes/head/custom.html)
 analytics:
-  provider               : false # "google-universal" # false # false (default), "google", "google-universal", "custom"
-  google:
-    tracking_id          : "UA-135758727-1"
-
+  provider: false
 
 # Site Author
 author:
@@ -141,33 +108,36 @@ author:
     - label: "Køb mig en kop kaffe"
       icon: "fas fa-fw fa-mug-hot"
       url: "https://www.buymeacoffee.com/lsolesen"
-    - label: "Flattr"
-      icon: "fas fa-fw fa-sync-alt"
-      url: "/go/flattr/"
     - label: "Disclaimer"
-      icon: "fas fa-fw fas fa-user-shield"
+      icon: "fas fa-fw fa-user-shield"
       url: "/disclaimer/"
-
 
 # Reading Files
 include:
-  - .htaccess
   - _pages
   - .well-known
+
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
-  - vendor
+  - "*:Zone.Identifier"
+  - "*.zip"
   - .asset-cache
   - .bundle
   - .jekyll-assets-cache
+  - .jekyll-cache
   - .sass-cache
-  - assets/js/plugins
+  - _scripts
+  - admin
   - assets/js/_main.js
+  - assets/js/plugins
   - assets/js/vendor
+  - audit.json
+  - broken_links.txt
   - Capfile
   - CHANGELOG
   - config
+  - docs
   - Gemfile
   - Gemfile.lock
   - Gruntfile.js
@@ -175,32 +145,31 @@ exclude:
   - LICENSE
   - log
   - node_modules
+  - package-lock.json
   - package.json
+  - pagefind.yml
   - Rakefile
   - README
+  - README.md
+  - test
   - tmp
-  - /docs # ignore Minimal Mistakes /docs
-  - /test # ignore Minimal Mistakes /test
+  - vendor
+
 keep_files:
-  - /assets/images
-  - /assets/pdf
+  - assets/images
+  - assets/pdf
+
 encoding: "utf-8"
 markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 
-
-# Build settings
+# Build & Conversion
 github: [metadata]
-
-
-# Conversion
 markdown: kramdown
 highlighter: rouge
 lsi: false
 excerpt_separator: "\n\n"
 incremental: false
 
-
-# Markdown Processing
 kramdown:
   input: GFM
   hard_wrap: false
@@ -212,87 +181,40 @@ kramdown:
   enable_coderay: false
   math_engine: mathjax
 
-
 # Sass/SCSS
 sass:
   sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
+  style: compressed
+  quiet_deps: true
 
 # Outputting
 permalink: /:title/
-paginate: 500 # amount of posts to show
+paginate: 500
 paginate_path: /page/:num/
-timezone: # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
 
 # Plugins
 plugins:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-include-cache
 
-
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
 # Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
 category_archive:
   type: liquid
   path: /categories/
 tag_archive:
   type: liquid
   path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
-
 
 # Collections
 collections:
-  faq:
-    output: true
-    permalink: /:collection/:path/
   platforms:
     output: true
     permalink: /platform/:path/
   redirects:
     output: true
     permalink: /go/:path/
-
 
 # Defaults
 defaults:
@@ -320,18 +242,7 @@ defaults:
       sidebar:
         title: "Populære sider"
         nav: blog
-# _faq
-  - scope:
-      path: ""
-      type: faq
-    values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: false
-      share: true
-      related: true
-# _platforms
+  # _platforms
   - scope:
       path: ""
       type: platforms
@@ -343,7 +254,7 @@ defaults:
       share: true
       related: true
       toc: true
-# _redirects
+  # _redirects
   - scope:
       path: ""
       type: redirects
@@ -356,3 +267,65 @@ defaults:
       related: false
       sitemap: false
       search: false
+
+pwa:
+  enabled: true
+  short_name: "iFire"
+  cache_version: "v4"
+  # icon_maskable: "/maskable-icon-512x512.png" # fjern # når filen er genereret i roden
+
+sitemap:
+  min_words: 100
+
+not_found:
+  title: "404 – Siden kunne ikke findes"
+  intro: "Siden blev ikke fundet. Brug søgningen eller gå på opdagelse i de mest populære emner her på sitet."
+  overlay_image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1500&q=80"
+  featured_tag: "featured"
+  featured_heading: "Tjek de mest populære sider"
+  featured_limit: 4
+  collection: "platforms"
+  collection_heading: "Nyeste opdateringer på platforme"
+  collection_limit: 4
+  collection_cta_url: "/crowdlending/"
+  collection_cta_label: "Se alle crowdlending-platformene"
+  recent_heading: "Tjek de nyeste indlæg på ifire.dk"
+  recent_limit: 4
+  blog_cta_label: "Se alle blogindlæg"
+  cards:
+    - image_path: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/investering/"
+      title: "Investering"
+      excerpt: "Investering i aktier, ETF'er og indeksforeninger er en stor del af vejen mod økonomisk uafhængighed."
+      btn_class: "btn--success"
+      btn_label: "Læs mere om investering"
+    - image_path: "https://images.unsplash.com/photo-1502920514313-52581002a659?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/crowdlending/"
+      title: "Crowdlending"
+      excerpt: "Crowdlending er en måde at investere i lån på, hvor du låner penge ud og modtager renter."
+      btn_class: "btn--success"
+      btn_label: "Læs mere om crowdlending"
+    - image_path: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/privatokonomi/"
+      title: "Privatøkonomi"
+      excerpt: "Sådan skruer du din privatøkonomi sammen, lægger et budget og skaber luft i hverdagen."
+      btn_class: "btn--success"
+      btn_label: "Læs mere om privatøkonomi"
+    - image_path: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/passiv-indkomst/"
+      title: "Passiv indkomst"
+      excerpt: "Guides til forskellige måder at opbygge supplerende og passive indkomstkilder over tid."
+      btn_class: "btn--success"
+      btn_label: "Læs om passiv indkomst"
+    - image_path: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/spar-penge/"
+      title: "Spare penge"
+      excerpt: "Ofte skal der kun få timers gennemgang af økonomien til at finde mærkbare besparelser."
+      btn_class: "btn--success"
+      btn_label: "Spar penge i dag"
+    - image_path: "https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&h=300&w=400&q=80"
+      url: "/renters-rente/"
+      title: "Renters Rente"
+      excerpt: "Prøv beregneren til renters rente og se, hvordan afkastet vokser eksponentielt over tid."
+      btn_class: "btn--success"
+      btn_label: "Se Renters Rente Beregner"
